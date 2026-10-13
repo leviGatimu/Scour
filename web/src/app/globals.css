@@ -1,0 +1,101 @@
+@import 'tailwindcss';
+
+/* Scour D / The Guide tokens (Docs/03-Design/Design-System/MASTER.md, approved 6 October 2026). */
+@theme {
+  --color-surface: #fffcf4;
+  --color-cream: #fff6e3;
+  --color-teal: #087f75;
+  --color-teal-dark: #075e59;
+  --color-teal-deep: #073f3e;
+  --color-ink: #102e43;
+  --color-coral: #ff6348;
+  --color-coral-hover: #ff806b;
+  --color-on-coral: #242d36;
+  --color-muted: #506561;
+  --color-soft: #e4f2ed;
+  --color-line: #d9e3d9;
+  --color-field: #fffef9;
+  --color-field-line: #cbd9d2;
+  --color-warn-bg: #fff0ce;
+  --color-warn-ink: #785321;
+  --color-ok-bg: #e1f1e5;
+  --color-ok-ink: #296348;
+  --color-stop-bg: #fde7e3;
+  --color-stop-ink: #8a2a1b;
+
+  --font-heading: var(--font-nunito), 'Segoe UI', system-ui, sans-serif;
+  --font-sans: var(--font-manrope), 'Segoe UI', system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    line-height: 1.15;
+  }
+  h1 {
+    letter-spacing: -0.03em;
+  }
+  h2 {
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal-dark);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  input,
+  select,
+  textarea {
+    background: var(--color-field);
+    border: 1px solid var(--color-field-line);
+    border-radius: 10px;
+    color: var(--color-ink);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-teal);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 40px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

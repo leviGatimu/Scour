@@ -1,0 +1,353 @@
+{
+  "checks": [
+    {
+      "name": "75 HTML routes retained",
+      "passed": true
+    },
+    {
+      "name": "HTTP route admin.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route assistant.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route claim.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route compare.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route corrections.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route coverage.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route dashboard.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route discover.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route fees-edit.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route fit-profile.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route for-schools.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route guide.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route guides.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route imports.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route index.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route privacy.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route profile-edit.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route programmes-edit.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route report.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route review.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/amahoro-learning-academy.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/icyizere-academy.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/ikiraro-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/imizi-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/intambwe-boarding-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/inyenyeri-technical-institute.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/inzira-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/isoko-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/ubumwe-community-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umucyo-community-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-1-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-10-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-11-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-12-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-13-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-14-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-15-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-16-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-17-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-18-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-19-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-2-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-20-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-21-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-22-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-23-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-24-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-25-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-26-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-27-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-28-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-29-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-3-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-30-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-31-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-32-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-33-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-34-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-35-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-36-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-37-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-38-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-4-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-5-primary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-6-early-years.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-7-technical-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-8-university.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/umuryango-9-secondary-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/urugero-international-school.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route schools/urwibutso-training-college.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route settings.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route shortlist.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route sign-in.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route submissions.html",
+      "passed": true
+    },
+    {
+      "name": "HTTP route visit.html",
+      "passed": true
+    },
+    {
+      "name": "Internal link/asset styles.css",
+      "passed": true
+    },
+    {
+      "name": "Internal link/asset data.js",
+      "passed": true
+    },
+    {
+      "name": "Internal link/asset app.js",
+      "passed": true
+    },
+    {
+      "name": "Home renders",
+      "passed": true
+    },
+    {
+      "name": "Fixture search still returns 5 matches",
+      "passed": true
+    },
+    {
+      "name": "Shortlist persists across relocated pages",
+      "passed": true
+    },
+    {
+      "name": "Selected university profile renders",
+      "passed": true
+    },
+    {
+      "name": "Fees section deep link survives relocation",
+      "passed": true
+    },
+    {
+      "name": "Browser back restores school section",
+      "passed": true
+    },
+    {
+      "name": "Mobile home no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

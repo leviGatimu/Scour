@@ -1,0 +1,69 @@
+{
+  "checks": [
+    {
+      "path": "Docs/00-Research",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/01-Planning",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/02-Analysis",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/03-Design",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/04-Development",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/05-Testing",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/06-Deployment",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/07-Maintenance",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Archive",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "outputs",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "work",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "README.md",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "HANDOFF.md",
+      "same_underlying_file_or_directory": true
+    },
+    {
+      "path": "Docs/README.md",
+      "same_underlying_file_or_directory": true
+    }
+  ],
+  "approved_logo_same_file": true,
+  "prototype_pages_accessible": 75,
+  "navigation_links_checked": 77,
+  "main_to_downloads_readme_handoff_updates_visible": true,
+  "legacy_open_file_remnants": [
+    "Docs/Design",
+    "Docs/Planning"
+  ],
+  "git_not_linked": true
+}

@@ -1,0 +1,38 @@
+{
+  "documents": [
+    {
+      "source": "Docs\\03-Design\\Editable-Text\\Scour_Application_Design_Blueprint_v2.md",
+      "word": "Docs\\03-Design\\Word\\Scour_Application_Design_Blueprint_v2.docx",
+      "source_matches_word": true,
+      "downloads_shared": true
+    },
+    {
+      "source": "Docs\\03-Design\\Editable-Text\\Scour_Design_Research_and_Direction_v2.md",
+      "word": "Docs\\03-Design\\Word\\Scour_Design_Research_and_Direction_v2.docx",
+      "source_matches_word": true,
+      "downloads_shared": true
+    },
+    {
+      "source": "Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_Database_and_API_Design.md",
+      "word": "Docs\\03-Design\\Technical-Background\\Word\\Scour_Database_and_API_Design.docx",
+      "source_matches_word": true,
+      "downloads_shared": true
+    },
+    {
+      "source": "Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_System_Architecture_and_Flows.md",
+      "word": "Docs\\03-Design\\Technical-Background\\Word\\Scour_System_Architecture_and_Flows.docx",
+      "source_matches_word": true,
+      "downloads_shared": true
+    }
+  ],
+  "native_word_render_pages": {
+    "API": 3,
+    "Architecture": 3,
+    "Blueprint": 16,
+    "Research": 4
+  },
+  "total_pages": 26,
+  "source_and_shared_file_checks": "passed",
+  "visual_review": "All 26 final pages inspected; no clipping, overlap or orphan table headers found.",
+  "renderer": "Canonical render_docx.py unavailable because soffice.exe missing; isolated native Word export plus bundled PDFium used."
+}

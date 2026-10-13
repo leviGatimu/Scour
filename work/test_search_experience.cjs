@@ -1,0 +1,45 @@
+const fs=require('fs'),path=require('path');
+const {chromium}=require('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const base='http://127.0.0.1:8766/', out='outputs/Search-Experience';
+fs.mkdirSync(out,{recursive:true});
+const checks=[];
+function check(name,x){checks.push({name,pass:!!x});if(!x)throw Error(name);}
+(async()=>{
+ const browser=await chromium.launch({headless:true}),context=await browser.newContext(),p=await context.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await p.goto(base);await p.setViewportSize({width:1440,height:1000});await p.waitForFunction(()=>[...document.querySelectorAll('.experience-photo img')].every(i=>i.complete&&i.naturalWidth>0),null,{timeout:15000});
+ check('Official logo loads',await p.locator('.brand img').first().evaluate(i=>i.complete&&i.naturalWidth>0));
+ check('Reference homepage headline',await p.locator('h1').innerText()==='Find the right school for you.');
+ check('Three homepage controls',await p.locator('#homeSearch select').count()===3);
+ await p.screenshot({path:out+'/Home_Desktop.png',fullPage:true});
+ await p.locator('#homeSearch button').click();await p.waitForURL('**/search/**');
+ check('Search is clean directory route',new URL(p.url()).pathname==='/search/');
+ check('Preset is editable natural language',(await p.locator('#schoolRequest').inputValue()).includes('250,000 RWF per term'));
+ await p.waitForSelector('.search-progress');check('Readable search progress',await p.locator('#searchStatus').innerText().then(t=>t.includes('request')||t.includes('database')||t.includes('fees')||t.includes('matches')));
+ await p.screenshot({path:out+'/Search_Progress.png',fullPage:true});
+ await p.waitForSelector('#searchResultsHeading');check('Results show matches',await p.locator('#searchResultsHeading').innerText().then(t=>/\d+ schools? match/.test(t)));
+ check('Known and unknown fees stay separate',await p.locator('.unknown-schools').count()===1);
+ check('Reasons provided on school cards',await p.locator('.match-reasons li').count()>0);
+ await p.screenshot({path:out+'/Search_Results.png',fullPage:true});
+ await p.locator('#schoolRequest').fill('Find day secondary schools in Kigali under 250,000 RWF per term.');await p.locator('#runSearch').click();await p.waitForSelector('#searchResultsHeading');
+ check('Exact known fixture matching',await p.locator('#searchResultsHeading').innerText().then(t=>t.startsWith('5 schools')));
+ await p.locator('[data-action="save"][data-id="1"]').click();await p.goto(base+'shortlist.html');check('Saving new cards reaches old shortlist',(await p.locator('main').innerText()).includes('Amahoro Learning Academy'));
+ await p.goto(base+'search/');await p.locator('#schoolRequest').fill('Find day secondary schools in Kigali under 250,000 RWF per term.');await p.locator('#runSearch').click();await p.locator('#cancelSchoolSearch').click();await p.waitForTimeout(1900);
+ check('Cancel prevents stale results',await p.locator('#searchResults').isHidden());check('Cancelled request retained',(await p.locator('#schoolRequest').inputValue()).includes('250,000')); await p.reload();check('Cancelled search stays idle after reload',await p.locator('.search-welcome').count()===1&&!new URL(p.url()).searchParams.has('run'));
+ await p.locator('#runSearch').click();await p.locator('#schoolRequest').fill('Find primary schools in Huye with any budget, day or boarding.');await p.waitForTimeout(1900);check('Editing during search cancels old response',await p.locator('#searchResults').isHidden());await p.locator('#runSearch').click();await p.waitForSelector('#searchResultsHeading');check('New editable request controls results',(await p.locator('.understood-needs').innerText()).includes('Huye'));
+ await p.locator('#schoolRequest').fill('I want a school');await p.locator('#runSearch').click();await p.waitForSelector('#clarifyHeading');check('Incomplete request gets clarification',await p.locator('#clarifySearchForm').count()===1);
+ await p.locator('#clarifySearchForm [name="budget"]').fill('');await p.locator('#clarifySearchForm button').click();check('Blank budget not silently zero',(await p.locator('#clarifyError').innerText()).includes('amount'));
+ await p.locator('#clarifySearchForm [name="unlimited"]').check();await p.locator('#clarifySearchForm button').click();await p.waitForSelector('#searchResultsHeading');check('Explicit no budget limit accepted',(await p.locator('.understood-needs').innerText()).includes('No budget limit'));
+ await p.locator('#schoolRequest').fill('Find day secondary schools in Kigali under 250000 RWF per term with wheelchair support.');await p.locator('#runSearch').click();await p.waitForSelector('#clarifyHeading');check('Unsupported needs are not ignored',(await p.locator('.unassessed-notice').innerText()).includes('accessibility'));await p.locator('#showPartialMatches').click();await p.waitForSelector('#searchResultsHeading');check('Partial results need explicit consent',(await p.locator('#searchResults .unassessed-notice').innerText()).includes('Partial matches only'));
+ await p.locator('#schoolRequest').fill('Find day secondary schools in Kigali under 0 RWF per term.');await p.locator('#runSearch').click();await p.waitForSelector('#searchResultsHeading');check('Zero budget kept with actionable empty state',await p.locator('.search-empty button').count()===1&&(await p.locator('.understood-needs').innerText()).includes('0 RWF'));
+ const inputs=[['decimal million','Find universities in Kigali under 1.5 million RWF per year, day or boarding.',q=>q.q.budget===1500000&&q.missing.length===0],['ambiguous two budgets','Find day secondary schools in Kigali under 250000 RWF or 500000 RWF per term.',q=>q.missing.some(x=>x.key==='budget')],['negative budget','Find day secondary schools in Kigali under -5 RWF per term.',q=>q.missing.some(x=>x.key==='budget')],['explicit multiple types','Find public and private day secondary schools in Kigali with any budget.',q=>q.missing.some(x=>x.key==='type')],['year/term ambiguity','Find day secondary schools in Kigali under 250000 RWF per year and term.',q=>q.missing.some(x=>x.key==='period')]];
+ for(const [name,text,condition] of inputs){const q=await p.evaluate(t=>interpretSchoolRequest(t),text);check('Parser '+name,condition(q));}
+ const budgetBoundary=await p.evaluate(()=>{const q={level:'Secondary',area:'Kigali',mode:'Day',type:'Any',budget:250000,period:'term'};return findSchoolMatches(q).confirmed.some(s=>s.id===4);});check('Exact budget boundary included',budgetBoundary); const unknownNeed=await p.evaluate(()=>interpretSchoolRequest('Find day secondary schools in Kigali under 250000 RWF per term with a football club.'));check('Unrecognized requirement is not silently ignored',unknownNeed.unsupported.includes('Other requested needs'));
+ await p.locator('#schoolRequest').fill('<img src=x onerror=alert(1)> Find day secondary schools in Kigali under 250000 RWF per term.');await p.locator('#runSearch').click();await p.waitForSelector('#clarifyHeading');check('Request text does not create injected DOM',await p.locator('#schoolRequest img').count()===0&&await p.locator('img[src="x"]').count()===0);
+ for(const width of [360,768,1024,1440]){await p.setViewportSize({width,height:900});await p.goto(base);check('Home no overflow '+width,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.goto(base+'search/?'+new URLSearchParams({q:'Find day secondary schools in Kigali under 250000 RWF per term.',run:'1'}));await p.waitForSelector('#searchResultsHeading');check('Search results no overflow '+width,await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+ await p.setViewportSize({width:375,height:900});await p.goto(base);await p.screenshot({path:out+'/Home_Mobile.png',fullPage:true});await p.goto(base+'search/?'+new URLSearchParams({q:'Find day secondary schools in Kigali under 250000 RWF per term.',run:'1'}));await p.waitForSelector('#searchResultsHeading');await p.screenshot({path:out+'/Search_Mobile.png',fullPage:true});
+ await p.emulateMedia({reducedMotion:'reduce'});await p.goto(base+'search/?'+new URLSearchParams({q:'Find day secondary schools in Kigali under 250000 RWF per term.',run:'1'}));await p.waitForSelector('#searchResultsHeading');check('Reduced motion still completes search',await p.locator('#searchResults').isVisible());check('Results animation disabled for reduced motion',await p.locator('.search-match-grid').evaluate(e=>getComputedStyle(e).animationName==='none'));
+ await p.goto(base+'schools/ikiraro-university.html');check('Existing individual school still works',(await p.locator('.profile-head h1').innerText()).includes('Ikiraro'));
+ check('No JavaScript errors',errors.length===0);
+ await browser.close();fs.writeFileSync(out+'/Verification.json',JSON.stringify({checks,errors},null,2));console.log(JSON.stringify({passed:checks.length,errors}));
+})().catch(e=>{fs.writeFileSync('work/Search_Experience_Verification_Failure.json',JSON.stringify({checks,error:e.message},null,2));console.error(e);process.exit(1)});

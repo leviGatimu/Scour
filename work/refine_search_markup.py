@@ -1,0 +1,12 @@
+from pathlib import Path
+p=Path('Docs/03-Design/Prototype/experience.js')
+s=p.read_text(encoding='utf-8')
+s=s.replace('<label class="check-label"><input type="checkbox" name="unlimited"','</label><label class="check-label"><input type="checkbox" name="unlimited"')
+s=s.replace('No budget limit</label></label>','No budget limit</label>')
+p.write_text(s,encoding='utf-8')
+test=Path('work/test_search_experience.cjs')
+s=test.read_text(encoding='utf-8')
+s=s.replace("check('Cancelled request retained',(await p.locator('#schoolRequest').inputValue()).includes('250,000'));", "check('Cancelled request retained',(await p.locator('#schoolRequest').inputValue()).includes('250,000')); await p.reload();check('Cancelled search stays idle after reload',await p.locator('.search-welcome').count()===1&&!new URL(p.url()).searchParams.has('run'));")
+s=s.replace("check('Exact budget boundary included',budgetBoundary);", "check('Exact budget boundary included',budgetBoundary); const unknownNeed=await p.evaluate(()=>interpretSchoolRequest('Find day secondary schools in Kigali under 250000 RWF per term with a football club.'));check('Unrecognized requirement is not silently ignored',unknownNeed.unsupported.includes('Other requested needs'));")
+test.write_text(s,encoding='utf-8')
+print('Clarification label nesting corrected; cancellation/unknown-requirement checks added.')

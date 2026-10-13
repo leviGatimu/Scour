@@ -1,0 +1,1651 @@
+{
+  "summary": {
+    "files_examined": 207,
+    "unique_original_contents_preserved": 181,
+    "canonical_file_paths": 181,
+    "duplicate_copies_consolidated": 26,
+    "open_originals_retained": [
+      "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_User_Experience_and_Visual_Design.docx"
+    ],
+    "empty_folder_retained": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand",
+    "previous_session_exports": "Unchanged historical exports; only three otherwise missing earlier artifacts copied.",
+    "active_navigation_links_checked": 68,
+    "approved_logo_unchanged": true,
+    "all_unique_original_contents_preserved": true,
+    "prototype_relocation_checks_passed": 87
+  },
+  "files": [
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Demo\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\README.md",
+      "sha256": "612b68a32f542249af9b2d974faf13f3bd2b432f7b88145834e74bf1f56552d3",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\README.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Demo\\Scour_Board_Demo_Requirements.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Board_Demo_Requirements.docx",
+      "sha256": "bd961252fe380fb41565f498694233c62795681715da5c9ff453215e30a3ee05",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Board_Demo_Requirements.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Demo\\Scour_Board_Demo_Requirements.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Board_Demo_Requirements.md",
+      "sha256": "e7ac2b8b08cc6aedcb018eca4fad30dc62787b502cf62fa5c2139d5fbffca80b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Board_Demo_Requirements.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Demo\\Scour_Demo_Analysis_Index_Historical.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Demo_Analysis_Index_Historical.md",
+      "sha256": "495578b5d3980bb4213767bb7b62e75b8842270996727b6317658a7abb583ba9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Analysis-Board-Demo\\Scour_Demo_Analysis_Index_Historical.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Analysis\\README.md",
+      "sha256": "4b686361abf0e2139243d00ea4028557395a90b7504fac6f5e76a29b36c4f8a6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Analysis\\README.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Acceptance_and_Traceability.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Acceptance_and_Traceability.docx",
+      "sha256": "fcbbcf7d133013eb726ffb5372fec7dbcbd4c3342897b35b65074b90f4aff244",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Acceptance_and_Traceability.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Acceptance_and_Traceability.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Acceptance_and_Traceability.md",
+      "sha256": "85fc64b44ece001b1b11e6375dc19426e52d43ca9fba82befd21b78bd3771f29",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Acceptance_and_Traceability.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_AI_and_Matching_Rules.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_AI_and_Matching_Rules.docx",
+      "sha256": "f8bab4ed3ee53de77e7446bbe0a5365e8cc22b918785f2abc764f9857a76d471",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_AI_and_Matching_Rules.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_AI_and_Matching_Rules.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_AI_and_Matching_Rules.md",
+      "sha256": "fb973b54ae4bb3777506903d450276ae64972fb1e92815ad6568e115f222163f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_AI_and_Matching_Rules.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Analysis_Decisions_and_Open_Questions.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Analysis_Decisions_and_Open_Questions.docx",
+      "sha256": "e64f3f19be10be51c5e5dac399ca051ee4858b02ed67c95fa50130f3fac312e0",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Analysis_Decisions_and_Open_Questions.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Analysis_Decisions_and_Open_Questions.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Analysis_Decisions_and_Open_Questions.md",
+      "sha256": "7677e8cc1ec954c32b1ae962a4964077d626967aa28d2dc1fe8e03a1c82bd778",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Analysis_Decisions_and_Open_Questions.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Data_Requirements.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Data_Requirements.docx",
+      "sha256": "38d5e135fe73f53f0b6afa54ba874f879111e3bd2c055fcc9b2d6e6eaad0f8cf",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Data_Requirements.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Data_Requirements.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Data_Requirements.md",
+      "sha256": "e17445e1d403381ce48afe468144b8c8fed46c780784feab548ed7a3772f1140",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Data_Requirements.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Integration_and_Data_Acquisition.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Integration_and_Data_Acquisition.docx",
+      "sha256": "05e056bd1d354f83c24b622b9a741d802dfa9652725297ec6785447c49667c1e",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Integration_and_Data_Acquisition.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Integration_and_Data_Acquisition.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Integration_and_Data_Acquisition.md",
+      "sha256": "0ae70921b7bc2d3819639c4b5fdf63a7ee8af23f1a9d52f6578a1044fbe25eb9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Integration_and_Data_Acquisition.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Phase_2_Analysis_Index.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Analysis\\Scour_Phase_2_Analysis_Index.md",
+      "sha256": "a208af2ff1867c89893dc833ce38202326e5443539247753f8cb465474e30893",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Analysis\\Scour_Phase_2_Analysis_Index.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Phase_2_Production_Analysis.zip",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_2_Production_Analysis.zip",
+      "sha256": "04e6f6ac9ce3e872bc65771da809c2129bbc4a57960721f3aa6668278e3cb99b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_2_Production_Analysis.zip"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Production_Requirements.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Production_Requirements.docx",
+      "sha256": "5ad6a49648da36200301978c1b5859899377cf4f39466f0bad249918fa446a84",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Production_Requirements.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Production_Requirements.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Production_Requirements.md",
+      "sha256": "dd6c9a04937839aba2727c8bc21ea1c99867110b3023e1298cc1d8450db012bf",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Production_Requirements.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Security_and_Quality_Requirements.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Security_and_Quality_Requirements.docx",
+      "sha256": "fe480cec0b2979000b8b661fddd4c6012a3d0727d758abf6f0c3afae9c358868",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Security_and_Quality_Requirements.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_Security_and_Quality_Requirements.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Security_and_Quality_Requirements.md",
+      "sha256": "67ab43801f250fbe8c94936ea4f9a5c355e24c29eeda2f7767d82943dffd7494",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_Security_and_Quality_Requirements.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_User_Journeys_and_Use_Cases.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_User_Journeys_and_Use_Cases.docx",
+      "sha256": "449445ac14104eb767092f7ba0519ffb73f06603606eaa7dd2cc14790b7764b7",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_User_Journeys_and_Use_Cases.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Analysis\\Scour_User_Journeys_and_Use_Cases.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_User_Journeys_and_Use_Cases.md",
+      "sha256": "fe17bb662c0f9923e77b6cfc389300ed7842aa0067544c01d6a5c5d597648566",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Editable-Text\\Scour_User_Journeys_and_Use_Cases.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Deployment\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\06-Deployment\\README.md",
+      "sha256": "36c9b8297056a3792954a413a8ab2694837c4aba86d73182cadde1521a0e25df",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Deployment-README-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Brand_Mockup_01_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Brand_Mockup_01_Notes.md",
+      "sha256": "c8df5f05aa535a00a3ec70a355331cfec2b18469afb461fa28308f262a1c3053",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Brand_Mockup_01_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Logo_Concept_01_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_01_Notes.md",
+      "sha256": "41505c24f884e352223c211252995668f8ca0f276a4617dc8088f44771d4a021",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_01_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Logo_Concept_02_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_02_Notes.md",
+      "sha256": "fb2f6e8e00b08dfcbceec906484575f7925fe78f8ca910d5aa288c7964714367",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_02_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Logo_Concept_03_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_03_Notes.md",
+      "sha256": "62bd41ed3c2946f9a1b4da2d3f80147bdc9f68f664f0187a93d33317c0b28378",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_03_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Logo_Concept_04_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_04_Notes.md",
+      "sha256": "6841bd58c5f0be744d05df95d623e6157623018965cd29682ff85920774dc3c1",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_04_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Logo_Exploration_05_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Exploration_05_Notes.md",
+      "sha256": "d4fbc96de2244cee9c4ea45dede0251ba38d475e93a3b3012ce5c60d55b66f58",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Exploration_05_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Branding\\README.md",
+      "sha256": "41f0a2665a7597a94443ef2b9e5b5e4337053a10780338092f3fc3a4812aaa4f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Branding\\README.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Brand_Mockup_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Brand_Mockup_01.png",
+      "sha256": "cb1f6f375b6795cbba5c1c0bb14a4c87e37c96d1679a435d7b4abbcde4e440cf",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Brand_Mockup_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_H_Brand_Applications_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_01.png",
+      "sha256": "58508fcd45c38936a97c2aad92a40912228078f677e4ca37320280e21d271545",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_H_Brand_Applications_02.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_02.png",
+      "sha256": "a7d5cb2b481979c1f514890e1028b45ddb69faa327e9592a0a8d6afb68447426",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_02.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_H_Brand_Applications_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_Notes.md",
+      "sha256": "10bebb30816a0bf8f43c256aadc46e214640e8a24775c0b6f04e362562305724",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_H_Emblem_Concept.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png",
+      "sha256": "ff2453a0f79750fc8b54921300aaf454dc801453022c00a37304cd8a0d95d489",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Logo_Concept_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_01.png",
+      "sha256": "9511772a4d40f53142259b33fac377b6b70668c6943fe48d6540f04b9c1b79c6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Logo_Concept_02.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_02.png",
+      "sha256": "7d6b09ea79697b54a74f326d2f6b77232b012468264433375ab797e7b25c4c47",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_02.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Logo_Concept_03.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_03.png",
+      "sha256": "ec983eeb649a07bd7ed69616a878eefa35c4361a5e2d56fb93649ecaa906b10d",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_03.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Logo_Concept_04.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_04.png",
+      "sha256": "d2155c18454c0a84aadd2bf3d9f2c6cd26d1ae71db2047edd3d20e4603ccf33a",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_04.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Official_Logo.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png",
+      "sha256": "ff2453a0f79750fc8b54921300aaf454dc801453022c00a37304cd8a0d95d489",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Symbol_Explorations_05.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Symbol_Explorations_05.png",
+      "sha256": "75027779add5ed03bf71c454b2a3f0bdc91428b72755598f39024e278f5b4efa",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Symbol_Explorations_05.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Brand\\Scour_Wordmark_Explorations_05.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Wordmark_Explorations_05.png",
+      "sha256": "22570aac64b6ae038276fc19c584c8c7227efcafbaa347442894534b7aa45641",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Wordmark_Explorations_05.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\design-system\\MASTER.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Design-System\\MASTER.md",
+      "sha256": "f5bc93875afcacd6e118976ac9d3bda26aadcd4391d8f081dd6dedf117176fd9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Design-System\\MASTER.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\admin.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\admin.html",
+      "sha256": "ab6513d33fd91d5ec64515078042c81c200c74a4dd1713c644453aa596c51767",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\admin.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\app.js",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\app.js",
+      "sha256": "9dc44a4275ee33d51899c18a5a2a975d4e1a08702caa183d898f8e07c30644fa",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\app.js"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\assistant.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\assistant.html",
+      "sha256": "9d4e0236eca4937773d9b199e8e3bee8878d6d8ed3ad4eb919e815af19572d73",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\assistant.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\claim.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\claim.html",
+      "sha256": "fc66c5a83fbb5d713ae3b025363c4261318c839fb15c9a8425175719d0e6e9c8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\claim.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\compare.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\compare.html",
+      "sha256": "042bfd4f048ab69146f1da99e0dde546ec211af7cf72a8c65047b74ef783d77a",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\compare.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\corrections.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\corrections.html",
+      "sha256": "6ed5983cf2cc04b99a06ec4898b2eb22e959e0ace90ef9b7e1b176c17a4f72b3",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\corrections.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\coverage.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\coverage.html",
+      "sha256": "aacd1685abfe5ba7ed9639d2e5a883db64c829d89cd902f0e55052e86adb3974",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\coverage.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\dashboard.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\dashboard.html",
+      "sha256": "a37888ac6ae997d50a7a321eb3347f967aa1c14cc523f6b469f84acc93f04d1f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\dashboard.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\data.js",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\data.js",
+      "sha256": "7d635f331b95d2d559c62c9a4c9ccedb55e4ae8e1436d59e6c4b95520a1d2606",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\data.js"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\discover.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\discover.html",
+      "sha256": "1e03c158787c6191a8873f0dcdf916b69486548bcbe946cf216f941dfd909fe8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\discover.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\fees-edit.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\fees-edit.html",
+      "sha256": "84bdb4781049567b0c4898bba624a314fa8ca8b7bf69d30f8bc53c4dc22e5683",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\fees-edit.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\fit-profile.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\fit-profile.html",
+      "sha256": "04226680b31ee51ffe249d899e6d656916ea712edfaed6e76e38447791de86e5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\fit-profile.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\for-schools.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\for-schools.html",
+      "sha256": "6917e4ff1fbcb25fb4bf90a24d2087e58acb17bd6200c7bb3c63689a757d36a9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\for-schools.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\guide.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\guide.html",
+      "sha256": "e6b00cf1eba5567961349e1cc0736c7037b14ba51e11e5d2a8d1766e08e8f336",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\guide.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\guides.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\guides.html",
+      "sha256": "9cbeb6b21e7253990fb1001b419c3b854dfadae8c0142d5fe4210ba92d4da7ea",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\guides.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\imports.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\imports.html",
+      "sha256": "dc51d7741d5b7983025e835fa062838b38573d2b6ace7cd8b8abe96afce4ddb0",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\imports.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\index.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\index.html",
+      "sha256": "ef07b761821417d379a48a39fdd7187380e1f2e2bb5f00d428c3393575f0943e",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\index.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\privacy.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\privacy.html",
+      "sha256": "718da6c5359d66d65c32c0989327a78ab522f8828d3b5780e7112d1c91eb1f74",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\privacy.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\profile-edit.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\profile-edit.html",
+      "sha256": "f677cd27c55193f97c85eff25d4a5cebdb9a1e66ad1fcadfc83d62a7f0317d60",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\profile-edit.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\programmes-edit.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\programmes-edit.html",
+      "sha256": "8f2ea7c2cbe3c765ea9f9cc114cb75ed74c3460ce5d1a0e00d28b37dd21850ef",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\programmes-edit.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\README.md",
+      "sha256": "78f9d7b868953bd4ed694421330f787e3b51933ff19d6161204938916020bd8c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Prototype-README-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\report.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\report.html",
+      "sha256": "37d33df9361d53e8f9bd937f4d6995dbc8fd2e89104342c5c596f899e2634082",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\report.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\review.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\review.html",
+      "sha256": "6c20d22ac51ed16fb21ea479e266d122b5a61307f06c07555a1dfaec98fc1730",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\review.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\amahoro-learning-academy.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\amahoro-learning-academy.html",
+      "sha256": "93975f19d0fa904f37601f069dee7c9f52a836f5c199883ad0ef4ad677b456e3",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\amahoro-learning-academy.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\icyizere-academy.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\icyizere-academy.html",
+      "sha256": "070883f8c029b0ae8209528b5d22a65bb1e91c4ab4b921fc7d00f1ffb081ca78",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\icyizere-academy.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\ikiraro-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\ikiraro-university.html",
+      "sha256": "b4c5cad8ca51ec4b1947e13abc0e60d137dd2a7b186e9a37839f4a276d2953f5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\ikiraro-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\imizi-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\imizi-early-years.html",
+      "sha256": "d6736b5af709392d2f769d56cbf21ca584eb35b1f05c4aa71a4df21dea8cd5d2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\imizi-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\intambwe-boarding-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\intambwe-boarding-school.html",
+      "sha256": "3926d021e2826e557aea0a8f7018d6a2b5eaee50de6b839f7e20e4524abfc3bd",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\intambwe-boarding-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\inyenyeri-technical-institute.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\inyenyeri-technical-institute.html",
+      "sha256": "a233631037628e3d99abd58a1a11146972d8f33d8b0abba358f751f8492f7240",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\inyenyeri-technical-institute.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\inzira-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\inzira-secondary-school.html",
+      "sha256": "37c59beb53c994692d3adc5d9eddcc1aa779b5720734c1084c774655aa541e2c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\inzira-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\isoko-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\isoko-primary-school.html",
+      "sha256": "5b0836ece986d36eaaf88cbd923984ac1adaf12d8c509bc6789ea61c3bfdcfdf",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\isoko-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\ubumwe-community-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\ubumwe-community-school.html",
+      "sha256": "67c01d99530ccacb2108f3acc3c6a0b15b4308c26abbc0ec9b6b90268397ce1d",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\ubumwe-community-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umucyo-community-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umucyo-community-school.html",
+      "sha256": "8cafe319118a0fe9e2aecf5c5ea23c147c2a4b613bbe3d46860ea4ee78cf0df9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umucyo-community-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-1-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-1-early-years.html",
+      "sha256": "e254feccfab8283e029ce14357e6df06e6c6bf926a7fccc7c7b2c7360f8edf4f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-1-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-10-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-10-primary-school.html",
+      "sha256": "d5792621c7f887e780fa98527792262aa3ebd27deb912c679a51018b86ac3dd8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-10-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-11-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-11-early-years.html",
+      "sha256": "6924e931f3c0e105bdc57d517621b3d785095fd30b47c7129f63f1e71315d271",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-11-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-12-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-12-technical-college.html",
+      "sha256": "6cc81a9d571cf445959898a11efa10e535668331ca288a7ecc3dc27fda49ddd7",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-12-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-13-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-13-university.html",
+      "sha256": "38d12c1b174f464a61faf6c733e2dadf50b9f8129fa19e45581c54903bbe0eb7",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-13-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-14-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-14-secondary-school.html",
+      "sha256": "da0dcef0bbe999c38bf1d9ecb25af189ede1f7388ebe285844d0027b6c32bd76",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-14-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-15-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-15-primary-school.html",
+      "sha256": "96acc696f0714d406feb897a2375656c2bbd094eeb0f55e06a8cda3fbdbd8e0c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-15-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-16-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-16-early-years.html",
+      "sha256": "e396ff0631ae9c100b22c6854b1df9c4614aa5d080cc027bf9bfa808cde4f1e5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-16-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-17-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-17-technical-college.html",
+      "sha256": "399637dd73a1b694ce7581d550a466a4c94efef5f48b22fdb6ec487f6be1b4e2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-17-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-18-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-18-university.html",
+      "sha256": "99def9691aa16a808d500d024cfa23757975f31bbaaaebfd1ada5a185d55ab3e",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-18-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-19-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-19-secondary-school.html",
+      "sha256": "c73d689549e308e64307e2ff4b3adac94d8fad85d091347b236432b763eabb22",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-19-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-2-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-2-technical-college.html",
+      "sha256": "a8c44a0e012ab9c06c4ea8aacf9a286e9080b63b9995d05ab7be0f2159b8f4c2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-2-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-20-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-20-primary-school.html",
+      "sha256": "85a5a84aae397c53d5239bd0fef45fa4d5d414ae8dc12480d4ba328767de03fc",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-20-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-21-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-21-early-years.html",
+      "sha256": "563db5a57c1c2c44b910ea48ae9b29c896bd66b0638d663c73ac79fdd0f69576",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-21-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-22-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-22-technical-college.html",
+      "sha256": "bf7f38b7b6bb6683e16747cd4cc54f11609baf998878d7d36ef4ac8f2a1565da",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-22-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-23-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-23-university.html",
+      "sha256": "9b36dcf87fcc6c3104bdf15d6b8128368621ed75126d4967798afbc8eadf53cc",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-23-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-24-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-24-secondary-school.html",
+      "sha256": "64b9f4ec3a05cf91bc4474747ce433ecfb84d1b8d06affe09bd4ef1eda42cd3c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-24-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-25-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-25-primary-school.html",
+      "sha256": "bd0aea2db8fd550aec3ab0e1e74926bb6dff097b27848cd8072dca2db0e9e15d",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-25-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-26-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-26-early-years.html",
+      "sha256": "46dc1e98897775360ae31656b8728e489da6df308066a93cab1099d2190adcbe",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-26-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-27-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-27-technical-college.html",
+      "sha256": "f5ffd314993997cb731b65149af0dad807d675ed54b0e9033fc07c41405d50eb",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-27-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-28-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-28-university.html",
+      "sha256": "cf97abca238f2977ff6d9ec06d5b681d835b5e45fefd04e6f24ab4f2f1468f71",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-28-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-29-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-29-secondary-school.html",
+      "sha256": "95f19a9863eda34a9a937f0fb2541248f65cfde50cc9ee00805377040143e5d1",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-29-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-3-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-3-university.html",
+      "sha256": "ac9538c6913c8f40d0f6b6782671b6bace9efbfc20b2a98afb14650a543a58b8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-3-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-30-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-30-primary-school.html",
+      "sha256": "d1aeaa35583f1c0236e8586e02ab0716a8c6a7f21ede84dc4c848fb152f885ed",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-30-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-31-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-31-early-years.html",
+      "sha256": "155779194bd821b1a01a99900b846810ecede63dfa41bc3e755821c5cd748242",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-31-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-32-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-32-technical-college.html",
+      "sha256": "15d0f9c6e0a5fbb3370b7872c6578852e7fb7043df46ba1037f2907a35ba3c46",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-32-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-33-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-33-university.html",
+      "sha256": "3946929cfa2cde18d6868b2122c07c98db9a5ac76c3342611fa61ad60981f6a7",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-33-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-34-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-34-secondary-school.html",
+      "sha256": "82ccf51f07c116e74239374fee97dedceb510a93e334ffc1ef857d215d33f7b7",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-34-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-35-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-35-primary-school.html",
+      "sha256": "d457e5731944f02df0b3a4eb919deec0b5e504337c35367c38005247a0a2a100",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-35-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-36-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-36-early-years.html",
+      "sha256": "3e1f532d59cfdcd9d517ec30268dd54ecd1ac11450193300db44a41360fdfbac",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-36-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-37-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-37-technical-college.html",
+      "sha256": "28d0f8235aff58a50d9a683b37abae30a68c481d92816c387d11c7c8d83f61bb",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-37-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-38-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-38-university.html",
+      "sha256": "bdc595138507bac562e87e23200ca727c24dc1f0c0f06aabc959c19abc40bc29",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-38-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-4-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-4-secondary-school.html",
+      "sha256": "453d2eeea37016cda63f651e5199f0e73190ddf39249a10a5b27b6673f9b9399",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-4-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-5-primary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-5-primary-school.html",
+      "sha256": "839ab2397dc50583ea5866831e2fe13fce738c678e038f83298de822be5d89d8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-5-primary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-6-early-years.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-6-early-years.html",
+      "sha256": "f63c476162bf28f3f2e5d1257674f2d9c619a4f2322d1a62f927bd520138bcfb",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-6-early-years.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-7-technical-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-7-technical-college.html",
+      "sha256": "655978b08c9e3805812595a8931c695f90dc2731356b889a9a8093918c25b4a5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-7-technical-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-8-university.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-8-university.html",
+      "sha256": "e5e1ae733c23cec9a305d67ecafbeae4d2e386df053e55a9fbd247861fa2c463",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-8-university.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\umuryango-9-secondary-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-9-secondary-school.html",
+      "sha256": "e65a3bbef9bc97f204306057f9ac7135848f48ea71bccfe4d18203e612b7234a",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\umuryango-9-secondary-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\urugero-international-school.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\urugero-international-school.html",
+      "sha256": "b4a39d8bc25bf55f8ab62f472342526701441da4a86e5ce46cee894d65c772d0",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\urugero-international-school.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\schools\\urwibutso-training-college.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\urwibutso-training-college.html",
+      "sha256": "dfc27c07041bc7bea94d3a45174986f25e6970195ae78ec003ecb6683bdfd408",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\schools\\urwibutso-training-college.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\settings.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\settings.html",
+      "sha256": "1ab23bb31b598049527f1cd891e7451cf1d234b7095442a4d7708826293a7320",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\settings.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\shortlist.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\shortlist.html",
+      "sha256": "e942379f0c993c4178ca19138ac29c99ca945547f00e0c3e8087783630c9c171",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\shortlist.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\sign-in.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\sign-in.html",
+      "sha256": "91a042214eeca68fed1f133a6ec9e898dc36875658a3b5c4f2135860c94a79de",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\sign-in.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\styles.css",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\styles.css",
+      "sha256": "17943338cf8447c90ff89bf7bf488aa5e2b363b67647ef57b04ab74278d571e4",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\styles.css"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\submissions.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\submissions.html",
+      "sha256": "ca11d4a66d1cf58592a1337af8035229bf8e29d3dab22d492148454a5c4760c8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\submissions.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Prototype_v2\\visit.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\visit.html",
+      "sha256": "bb5bc69ebd142723a3b08b6ba0b2e00984f781cdfa4836f5a89ea31f950f5f3c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Prototype\\visit.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Design\\Scour_Phase_3_Design_Index.md",
+      "sha256": "bd3d0dae763f2813a75b4abd542993e3015312cf8eca5c18b2d16978406a9dbb",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Design\\Scour_Phase_3_Design_Index.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Application_Design_Blueprint_v2.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Word\\Scour_Application_Design_Blueprint_v2.docx",
+      "sha256": "0c8081a5923a2dc3d5a06ca5fe29416bd9c9ef418ed0f16360eb7df58b699bfa",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Word\\Scour_Application_Design_Blueprint_v2.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Application_Design_Blueprint_v2.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Editable-Text\\Scour_Application_Design_Blueprint_v2.md",
+      "sha256": "7f952802966392e30d008997098146d1f4737262ac48cbaefe0ec1c8a8986315",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Editable-Text\\Scour_Application_Design_Blueprint_v2.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Database_and_API_Design.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Word\\Scour_Database_and_API_Design.docx",
+      "sha256": "148ee86bbbcb90fc708ecc5ba931896ba90e0e2e4180e092e4e089879754f628",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Word\\Scour_Database_and_API_Design.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Database_and_API_Design.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_Database_and_API_Design.md",
+      "sha256": "912f1c1733e835548e7ec4153617beddc8753a8fb53ce98a3a35f77c00eaf367",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_Database_and_API_Design.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Decisions_and_Development_Handoff.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Decisions_and_Development_Handoff.docx",
+      "sha256": "1c385a9dfc26a7a3fdb53ffb682d3c492cde5eabade02a6b75959932a394ef73",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Decisions_and_Development_Handoff.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Decisions_and_Development_Handoff.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Decisions_and_Development_Handoff.md",
+      "sha256": "30bfa6b65157bd745d428955aa620dd9e12060b38a3278f62b15c2c04bb5362b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Decisions_and_Development_Handoff.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Preview.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Preview.png",
+      "sha256": "60460eb2f2ab5dadbb46d9a0d1d495266be26679a210b34824e00595ed4c50e0",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Preview.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Research_and_Direction_v2.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Word\\Scour_Design_Research_and_Direction_v2.docx",
+      "sha256": "dedcb28e7d67b0239185b1afcf8caca94eb4dccc68e2943c91016a8c11bdc7a2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Word\\Scour_Design_Research_and_Direction_v2.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Research_and_Direction_v2.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Editable-Text\\Scour_Design_Research_and_Direction_v2.md",
+      "sha256": "c5e8cbd1024496ac6b6f0ab44d43b66ca3868250a915c3353992a5597193771b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Editable-Text\\Scour_Design_Research_and_Direction_v2.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Design_Verification.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Verification.md",
+      "sha256": "f5615a81aaea3154725009d888762141906e70ec0b1d3f597780672fa212fea9",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Verification.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Phase_3_Design_Index.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Design\\Scour_Phase_3_Design_Index.md",
+      "sha256": "bd3d0dae763f2813a75b4abd542993e3015312cf8eca5c18b2d16978406a9dbb",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Design\\Scour_Phase_3_Design_Index.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Phase_3_Design_Package.zip",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_3_Design_Package.zip",
+      "sha256": "6d2d25c45dd2df10345576efc637031996bfe3d4c8c3d0175ea4d89fd41061fc",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_3_Design_Package.zip"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Phase_3_Design_v2.zip",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_3_Design_v2.zip",
+      "sha256": "3e7d2db049f9bbeee8a5a88d490d3ed24430a6b19384f50430cdf9c622a395e2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_3_Design_v2.zip"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Prototype_v2_Home.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Screenshots\\Scour_Prototype_v2_Home.png",
+      "sha256": "4b702d9e63de058a621a739768f8289f652e0b1044bf75b47ac0209e55b33af8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Screenshots\\Scour_Prototype_v2_Home.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Prototype_v2_School.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Screenshots\\Scour_Prototype_v2_School.png",
+      "sha256": "9dd872c1b8f2ee73ad65d5b514d1908dab46372371174b3d76116503a4aa948d",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Screenshots\\Scour_Prototype_v2_School.png"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_Prototype_v2_Verification.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Verification\\Scour_Prototype_v2_Verification.md",
+      "sha256": "03a5e0bbaa54822fbefba14304e6432797583874928af1ace818271915e8fae6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Verification\\Scour_Prototype_v2_Verification.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_System_Architecture_and_Flows.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Word\\Scour_System_Architecture_and_Flows.docx",
+      "sha256": "ad6b825fa8a8c60f6c977b18413168574814e127140e75491ba992df11838955",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Word\\Scour_System_Architecture_and_Flows.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_System_Architecture_and_Flows.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_System_Architecture_and_Flows.md",
+      "sha256": "2569136fb00a6df90de9c4416c3f0b34d0f603334fdd0bca9df3b08157724b39",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Editable-Text\\Scour_System_Architecture_and_Flows.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_User_Experience_and_Visual_Design.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_User_Experience_and_Visual_Design.docx",
+      "sha256": "764e8159f51c3a78c699456c8422f29ea846b81e3084fc6aacb202f74cd5445f",
+      "kind": "legacy",
+      "retain_open_original": true,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_User_Experience_and_Visual_Design.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Design\\Scour_User_Experience_and_Visual_Design.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_User_Experience_and_Visual_Design.md",
+      "sha256": "a2738d14bb971137ec58b0dcd6f251991998688957ee8a1bc3cf7c3b76c13051",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_User_Experience_and_Visual_Design.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Development\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\04-Development\\README.md",
+      "sha256": "21a289e6befd8ac6f44f822d6ab445797ed63af92d51094190dbca307e9638d8",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Development-README-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Maintenance\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\07-Maintenance\\README.md",
+      "sha256": "eb49618d239b903bc936c367b4c87823f7178dff67f1d9023b8b988daa9cf494",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Maintenance-README-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Planning\\README.md",
+      "sha256": "a3f4370f5fdd82812cd0c9dbd15b979f97b01909e179e4522788477ca0fb78ae",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Planning\\README.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Decision_and_Action_Register.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Decision_and_Action_Register.docx",
+      "sha256": "e974ca23bfbda064d0eca62829526b2fdc3273e423c846a004996bc5c6c54941",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Decision_and_Action_Register.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Decision_and_Action_Register.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Decision_and_Action_Register.md",
+      "sha256": "bea9219234c2bceceee1c7c91f1d158d3d0bfc924138a3d8c57f939880105a2c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Decision_and_Action_Register.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Feasibility_Assessment.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Feasibility_Assessment.docx",
+      "sha256": "fb8a51e359b99ca17396b3b85229ad843dd65bf1bee890512494aa88752ae8ba",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Feasibility_Assessment.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Feasibility_Assessment.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Feasibility_Assessment.md",
+      "sha256": "be511ce93762da35ea4b1f281572a48855d18d7a99bb623442e50841d8b5acd2",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Feasibility_Assessment.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Investment_and_Budget_Plan.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Investment_and_Budget_Plan.docx",
+      "sha256": "4dd88157ec9cd770f2986e0f29f3c4beadcef441e5e4bd5dafd064d6ab189530",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Investment_and_Budget_Plan.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Investment_and_Budget_Plan.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Investment_and_Budget_Plan.md",
+      "sha256": "000128e3be708b97316ffb191cc7a63964cd20b6b708902e93b04398eef7cc9f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Investment_and_Budget_Plan.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Phase_1_Document_Index.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Planning\\Scour_Phase_1_Document_Index.md",
+      "sha256": "c7269b02d947033911b1ae57dd33299efac6c687091f1542172ada0bc4e30dc0",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Planning\\Scour_Phase_1_Document_Index.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Phase_1_Planning.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning.md",
+      "sha256": "bc66cae6976161405517c6cc1bb7cd7fb101fbf2440b7d3f634bf70faa2c3505",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Phase_1_Planning_v1_1.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning_v1_1.docx",
+      "sha256": "796289d44950e3a0925a550107fbd87f233997b66c1834f76462509e1867b556",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning_v1_1.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Phase_1_Separate_Documents.zip",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_1_Separate_Documents.zip",
+      "sha256": "4eacd0302cff316019ea7326747cd6cc168ec9efb739b71bfb00cbd5a610ee0a",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Package-Snapshots\\Scour_Phase_1_Separate_Documents.zip"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Planning_Tracker.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Scour_Planning_Tracker.md",
+      "sha256": "bec3b918b58b266093086c8541172586421098ae0d31a8dc9b201df370252c01",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Scour_Planning_Tracker.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Product_Concept_and_How_It_Works.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Product_Concept_and_How_It_Works.docx",
+      "sha256": "53859f8a5afee65d5cb4c7d3672f6f30183aba1559d98604599c6762f06ea4de",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Product_Concept_and_How_It_Works.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Product_Concept_and_How_It_Works.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Product_Concept_and_How_It_Works.md",
+      "sha256": "5ae56b2f61615ebd2ed36806df765f08e4288bce4b90fcdd9f56d4ae5026dad4",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Product_Concept_and_How_It_Works.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Project_Overview_and_Charter.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Project_Overview_and_Charter.docx",
+      "sha256": "d61641dd90eb70f7ad361f294994b50c30923a80079c0e704d55d131fde50679",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Project_Overview_and_Charter.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Project_Overview_and_Charter.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Project_Overview_and_Charter.md",
+      "sha256": "15232d733ad7a73d8d21510670995af07d42bc34b8afca25d38199e3fd12e6d6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Project_Overview_and_Charter.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Research_and_Competitor_Analysis.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Research_and_Competitor_Analysis.docx",
+      "sha256": "2d6607725aab07ead797efd4f61c5327f34e16d27029fae58e10f287a7d90d0c",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Research_and_Competitor_Analysis.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Research_and_Competitor_Analysis.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Research_and_Competitor_Analysis.md",
+      "sha256": "0ddbfdb422f95db03d501ffa86b111bd3012645c2010be8fe679b62851b537bd",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Research_and_Competitor_Analysis.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Risks_and_Validation_Plan.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Risks_and_Validation_Plan.docx",
+      "sha256": "3b7a20bbb4b454561e745fda4f92690eee3d67e149ea66d2e1a1d4a95063a08f",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Risks_and_Validation_Plan.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Risks_and_Validation_Plan.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Risks_and_Validation_Plan.md",
+      "sha256": "989d0361af73c412789605e8742ceab52be81cb832591abf99f299d035942c09",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Risks_and_Validation_Plan.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Roadmap_and_Responsibilities.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Roadmap_and_Responsibilities.docx",
+      "sha256": "f85b03b864d75294171a593e7bd2695e6c8f0a8cf19c6ccc6b5cf160fde624f5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Roadmap_and_Responsibilities.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Roadmap_and_Responsibilities.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Roadmap_and_Responsibilities.md",
+      "sha256": "cc33ff100bc221377fac641e2024cfcb84cb9a62e55ae79d958faffbcfbf3e3d",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Roadmap_and_Responsibilities.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Scope_and_First_Release.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Scope_and_First_Release.docx",
+      "sha256": "cf8762f6d9fc1d2681e246906d499566e875ca1ff659dfa904ae2ee39c3f2661",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Scope_and_First_Release.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Planning\\Scour_Scope_and_First_Release.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Scope_and_First_Release.md",
+      "sha256": "80e6c2def1028994308f63c1f76b47892ffde4663dd4db910085656f4bb13313",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Editable-Text\\Scour_Scope_and_First_Release.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Research\\Research Track 1 \u2014 Government Data\\School_Finder_Research_Track_1_Government_Education_Data_Rwanda.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Government-Data\\School_Finder_Research_Track_1_Government_Education_Data_Rwanda.docx",
+      "sha256": "5059b5e490cf70327dd125fe420c4815207743e052efdfa67df129551a692a09",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Government-Data\\School_Finder_Research_Track_1_Government_Education_Data_Rwanda.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Research\\Research Track 1 \u2014 Government Data\\School_Finder_Research_Track_1_Rwanda_Government_Education_Data_REVISED_2026-09-12.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Government-Data\\School_Finder_Research_Track_1_Rwanda_Government_Education_Data_REVISED_2026-09-12.docx",
+      "sha256": "3966a3167445077bebdc243e7ea10aab03e9bf4a270f6c2555c62f42a69aa108",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Government-Data\\School_Finder_Research_Track_1_Rwanda_Government_Education_Data_REVISED_2026-09-12.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Research\\Research Track 2 \u2014 Existing Competitors\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Competitors\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx",
+      "sha256": "929bf98022542c8d125ab97c066ff9efe9cdfad1d6c198e65a3251c52e09e6d1",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Competitors\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Research\\Research Track 3 \u2014 Parent Research\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Parents\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx",
+      "sha256": "977713850aefbdbbe17673fe20b232620af642f6cd424f78ca1ef124807919f6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Parents\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Research\\Research Track 4 \u2014 School Research\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Schools\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx",
+      "sha256": "77ba4dac10eba7f6f3e61197c4a7807b8ee5d68fe97a1725c39f43d4a5276d83",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Schools\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\SCHOOL FINDER PROJECT.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Original-Idea\\SCHOOL FINDER PROJECT.docx",
+      "sha256": "aad0b75fe6312aa844e6510d1b25338a1f87405877225be55dbe03d1b5c8709b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Original-Idea\\SCHOOL FINDER PROJECT.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Scour_SDLC_Folder_Guide.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Scour_SDLC_Folder_Guide.md",
+      "sha256": "589a49c1754e2571a912e7efef2aed1a3f14b9d345c7c8a800af139845f88df6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Scour_SDLC_Folder_Guide.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\Docs\\Testing\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\05-Testing\\README.md",
+      "sha256": "c56a80e8ffb9a94740e51d12b2122e211390365b101f4d855efdf088852710f1",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Testing-README-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\HANDOFF.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Downloads-HANDOFF-before-cleanup.md",
+      "sha256": "7e8292b62cdb23947692de4a295786134323a99f67752247a0142dcbded935a5",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Downloads-HANDOFF-before-cleanup.md"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\SCHOOL FINDER PROJECT.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Original-Idea\\SCHOOL FINDER PROJECT.docx",
+      "sha256": "aad0b75fe6312aa844e6510d1b25338a1f87405877225be55dbe03d1b5c8709b",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Original-Idea\\SCHOOL FINDER PROJECT.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Competitors\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx",
+      "sha256": "929bf98022542c8d125ab97c066ff9efe9cdfad1d6c198e65a3251c52e09e6d1",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Competitors\\School_Finder_Research_Track_2_Competitive_Landscape_Rwanda_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Parents\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx",
+      "sha256": "977713850aefbdbbe17673fe20b232620af642f6cd424f78ca1ef124807919f6",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Parents\\School_Finder_Research_Track_3_What_People_Look_For_When_Choosing_an_Educational_Institution_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\Downloads\\scour\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Schools\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx",
+      "sha256": "77ba4dac10eba7f6f3e61197c4a7807b8ee5d68fe97a1725c39f43d4a5276d83",
+      "kind": "legacy",
+      "retain_open_original": false,
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\00-Research\\Schools\\School_Finder_Research_Track_4_School_Research_Rwanda_2026-09-13.docx"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Brand_Mockup_01_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Brand_Mockup_01_Notes.md",
+      "sha256": "c8df5f05aa535a00a3ec70a355331cfec2b18469afb461fa28308f262a1c3053",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Brand_Mockup_01_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Logo_Concept_01_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_01_Notes.md",
+      "sha256": "41505c24f884e352223c211252995668f8ca0f276a4617dc8088f44771d4a021",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_01_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Logo_Concept_02_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_02_Notes.md",
+      "sha256": "fb2f6e8e00b08dfcbceec906484575f7925fe78f8ca910d5aa288c7964714367",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_02_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Logo_Concept_03_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_03_Notes.md",
+      "sha256": "62bd41ed3c2946f9a1b4da2d3f80147bdc9f68f664f0187a93d33317c0b28378",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_03_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Logo_Concept_04_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_04_Notes.md",
+      "sha256": "6841bd58c5f0be744d05df95d623e6157623018965cd29682ff85920774dc3c1",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Concept_04_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Logo_Exploration_05_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Exploration_05_Notes.md",
+      "sha256": "d4fbc96de2244cee9c4ea45dede0251ba38d475e93a3b3012ce5c60d55b66f58",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Logo_Exploration_05_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\README.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Branding\\README.md",
+      "sha256": "41f0a2665a7597a94443ef2b9e5b5e4337053a10780338092f3fc3a4812aaa4f",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Project-Snapshots\\Branding\\README.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Brand_Mockup_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Brand_Mockup_01.png",
+      "sha256": "cb1f6f375b6795cbba5c1c0bb14a4c87e37c96d1679a435d7b4abbcde4e440cf",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Brand_Mockup_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_H_Brand_Applications_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_01.png",
+      "sha256": "58508fcd45c38936a97c2aad92a40912228078f677e4ca37320280e21d271545",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_H_Brand_Applications_02.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_02.png",
+      "sha256": "a7d5cb2b481979c1f514890e1028b45ddb69faa327e9592a0a8d6afb68447426",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_02.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_H_Brand_Applications_Notes.md",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_Notes.md",
+      "sha256": "10bebb30816a0bf8f43c256aadc46e214640e8a24775c0b6f04e362562305724",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Mockups\\Scour_H_Brand_Applications_Notes.md"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_H_Emblem_Concept.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png",
+      "sha256": "ff2453a0f79750fc8b54921300aaf454dc801453022c00a37304cd8a0d95d489",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Logo_Concept_01.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_01.png",
+      "sha256": "9511772a4d40f53142259b33fac377b6b70668c6943fe48d6540f04b9c1b79c6",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_01.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Logo_Concept_02.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_02.png",
+      "sha256": "7d6b09ea79697b54a74f326d2f6b77232b012468264433375ab797e7b25c4c47",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_02.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Logo_Concept_03.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_03.png",
+      "sha256": "ec983eeb649a07bd7ed69616a878eefa35c4361a5e2d56fb93649ecaa906b10d",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_03.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Logo_Concept_04.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_04.png",
+      "sha256": "d2155c18454c0a84aadd2bf3d9f2c6cd26d1ae71db2047edd3d20e4603ccf33a",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Logo_Concept_04.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Official_Logo.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png",
+      "sha256": "ff2453a0f79750fc8b54921300aaf454dc801453022c00a37304cd8a0d95d489",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Branding\\Official\\Scour_Official_Logo.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Symbol_Explorations_05.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Symbol_Explorations_05.png",
+      "sha256": "75027779add5ed03bf71c454b2a3f0bdc91428b72755598f39024e278f5b4efa",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Symbol_Explorations_05.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\outputs\\Scour_Brand\\Scour_Wordmark_Explorations_05.png",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Wordmark_Explorations_05.png",
+      "sha256": "22570aac64b6ae038276fc19c584c8c7227efcafbaa347442894534b7aa45641",
+      "kind": "brand-mirror",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Brand-Explorations\\Scour_Wordmark_Explorations_05.png"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\work\\record_h_branding.py",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Internal-Scripts\\record_h_branding.py",
+      "sha256": "f7e5c82255042deeacb4976cc4d4c639c2ba6ffab286bc47d2531ad53984bc70",
+      "kind": "old-helper",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Internal-Scripts\\record_h_branding.py"
+    },
+    {
+      "source": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\work\\record_official_logo.py",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Internal-Scripts\\record_official_logo.py",
+      "sha256": "01d02422a76198af8f65d490b767ca30a6be872083e0cc42fd9771bf69d00619",
+      "kind": "old-helper",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Internal-Scripts\\record_official_logo.py"
+    },
+    {
+      "source": "C:\\Users\\user\\Documents\\Codex\\2026-10-05\\i-x20\\outputs\\Scour_Design_Preview.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Preview.html",
+      "sha256": "1b1ce818e4459c5ae9893ba24f3908c0ad4b0a43e61902b7f97340276f0a1a54",
+      "kind": "copy-historical",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_Design_Preview.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Documents\\Codex\\2026-10-05\\i-x20\\outputs\\Scour_System_Flows.html",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_System_Flows.html",
+      "sha256": "ad3c437f52749d942542a25034b5fe0953c9f55e7bc25a7904bd9c83f73e25a1",
+      "kind": "copy-historical",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Design-v1\\Scour_System_Flows.html"
+    },
+    {
+      "source": "C:\\Users\\user\\Documents\\Codex\\2026-10-05\\i-x20\\outputs\\Scour_Phase_1_Planning.docx",
+      "destination": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning_v1_1.docx",
+      "sha256": "796289d44950e3a0925a550107fbd87f233997b66c1834f76462509e1867b556",
+      "kind": "copy-historical",
+      "preserved_original_path": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Archive\\Planning-Combined-Baseline\\Scour_Phase_1_Planning_v1_1.docx"
+    }
+  ]
+}

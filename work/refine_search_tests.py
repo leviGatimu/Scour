@@ -1,0 +1,13 @@
+from pathlib import Path
+p=Path('work/test_search_experience.cjs')
+s=p.read_text(encoding='utf-8')
+s=s.replace(".fill('<img src=x onerror=alert(1)> Find day secondary schools in Kigali under 250000 RWF per term.');await p.locator('#runSearch').click();await p.waitForSelector('#searchResultsHeading');", ".fill('<img src=x onerror=alert(1)> Find day secondary schools in Kigali under 250000 RWF per term.');await p.locator('#runSearch').click();await p.waitForSelector('#clarifyHeading');")
+s=s.replace("out+'/Verification_Failure.json'", "'work/Search_Experience_Verification_Failure.json'")
+p.write_text(s,encoding='utf-8')
+p=Path('work/audit_search_experience.cjs')
+s=p.read_text(encoding='utf-8').replace("await p.locator('[data-action=\"compare\"][data-id=\"1\"]').check();", "await p.locator('[data-action=\"compare\"][data-id=\"1\"]').check();await p.locator('[data-action=\"compare\"][data-id=\"2\"]').check();")
+s=s.replace("p.goto(base+route)","p.goto(base+route,{waitUntil:'domcontentloaded'})")
+p.write_text(s,encoding='utf-8')
+failed=Path('outputs/Search-Experience/Verification_Failure.json')
+if failed.exists(): failed.rename(Path('work/Search_Experience_Previous_Test_Failure.json'))
+print('Tests now expect explicit clarification for unrecognized input and at least two schools for comparison.')

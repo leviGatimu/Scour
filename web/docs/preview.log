@@ -1,0 +1,26 @@
+▲ Next.js 16.4.0
+- Local:         http://127.0.0.1:3102
+- Network:       http://127.0.0.1:3102
+✓ Ready in 387ms
+✓ Running next.config.ts took 140ms
+{"at":"2026-10-08T09:12:21.293Z","level":"info","event":"search_completed","requestId":"30ced0b2-0040-4180-a86b-c90e9d5ae4d7","status":"results","durationMs":88,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:21.524Z","level":"info","event":"search_completed","requestId":"f74e38fd-cec6-4ddd-85d5-922164ab36b2","status":"results","durationMs":53,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:21.989Z","level":"info","event":"search_completed","requestId":"e86038ae-db5e-4b07-9bad-4e65b7c64ba1","status":"needs_clarification","durationMs":11}
+{"at":"2026-10-08T09:12:22.688Z","level":"info","event":"search_completed","requestId":"8d27df82-07ee-48b1-a657-0aa2fb40f382","status":"needs_acknowledgement","durationMs":55}
+{"at":"2026-10-08T09:12:22.851Z","level":"info","event":"search_completed","requestId":"04028367-372e-442f-b62f-3deea4e45a94","status":"results","durationMs":59,"counts":{"confirmed":10,"needsConfirmation":8,"excluded":5,"candidates":23}}
+{"at":"2026-10-08T09:12:22.933Z","level":"info","event":"search_completed","requestId":"ab65122a-d253-438d-a13f-03bafa09456b","status":"results","durationMs":70,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:23.712Z","level":"info","event":"search_completed","requestId":"a59c1b2e-7763-4ba5-8012-824528c50e8b","status":"no_coverage","durationMs":39}
+{"at":"2026-10-08T09:12:24.788Z","level":"info","event":"search_completed","requestId":"d6663613-92a8-4a7f-9ddc-e220e417a3f1","status":"results","durationMs":35,"counts":{"confirmed":1,"needsConfirmation":0,"excluded":0,"candidates":1}}
+{"at":"2026-10-08T09:12:37.789Z","level":"info","event":"search_completed","requestId":"d46cf599-1d71-4f84-8988-74a9435a077d","status":"results","durationMs":98,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:38.059Z","level":"info","event":"search_completed","requestId":"4d9d9ce0-d318-4650-bf57-22ce2ac9534a","status":"results","durationMs":78,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:39.032Z","level":"info","event":"search_completed","requestId":"bb56af95-d55d-4b7c-8c1c-aba3202dc494","status":"needs_clarification","durationMs":10}
+{"at":"2026-10-08T09:12:39.554Z","level":"info","event":"search_completed","requestId":"970e9298-6c65-4561-ad21-2a968abad443","status":"needs_acknowledgement","durationMs":73}
+{"at":"2026-10-08T09:12:39.575Z","level":"info","event":"search_completed","requestId":"1bab9fc8-38fc-430f-991c-ed822c99844b","status":"results","durationMs":72,"counts":{"confirmed":8,"needsConfirmation":7,"excluded":8,"candidates":23}}
+{"at":"2026-10-08T09:12:39.724Z","level":"info","event":"search_completed","requestId":"a78397d6-7440-4501-9f22-fce28272c677","status":"results","durationMs":70,"counts":{"confirmed":10,"needsConfirmation":8,"excluded":5,"candidates":23}}
+{"at":"2026-10-08T09:12:40.356Z","level":"info","event":"search_completed","requestId":"47fc0492-ee9a-46e5-8dbd-4177573e5f3c","status":"no_coverage","durationMs":27}
+{"at":"2026-10-08T09:12:41.105Z","level":"info","event":"search_completed","requestId":"40c0fa0f-bedc-4ee6-87d2-bd7a3380a587","status":"results","durationMs":33,"counts":{"confirmed":1,"needsConfirmation":0,"excluded":0,"candidates":1}}
+▲ Next.js 16.4.0
+- Local:         http://127.0.0.1:3102
+- Network:       http://127.0.0.1:3102
+✓ Ready in 381ms
+✓ Running next.config.ts took 68ms

@@ -1,0 +1,41 @@
+# Scour D — Brand application review
+
+6 October 2026. Founder said they like D and requested billboard, mobile app, Google ad/search and merchandise previews. Two sheets generated with the built-in image-generation tool, using the original leftmost D character in Scour_Personality_Directions_02.png as identity reference. D is the preferred candidate for this review; no final official-logo declaration yet.
+
+## Sheets
+
+- Scour_D_Brand_Applications_01.png: billboard, phone app, display ad, website.
+- Scour_D_Brand_Applications_02.png: Google search concept (sponsored and organic), T-shirt/hoodie, tote/cap, social post.
+
+## Review and limits
+
+Both generated sheets visually inspected: every requested context is present, the D character remains recognisable with loop/tuft, unequal eyes, coral eyelid and pointing arm. Teal/cream/coral palette consistent. Generated representations vary slightly in shape and type; these are visual concepts, not exact production logo exports or a new vector master. Small phone/website details are illustrative, not executable UI or verified school facts. Schools/campuses and locations/fees in cards are fictional examples. No real institutional partnerships implied. Google placements are simulated, not actual rankings, launched campaigns or guaranteed rendering. scour.example is a placeholder, not a registered project domain. No purchases, advertisements, accounts, print orders or prototype changes made.
+
+Original H asset remains a temporary placeholder in the existing prototype. D needs final vector geometry, small-size testing, visual similarity investigation and founder approval before replacing it. No uniqueness or legal clearance claimed. Source generation files copied intact into this project; Downloads access shares this folder.
+
+## Exact generation prompts
+
+### Sheet 1
+
+Use case: product-mockup. Create a premium realistic brand application presentation for SCOUR, a free Rwanda school-choice app.
+REFERENCE IMAGE ROLE: exact logo identity reference. Use ONLY the LEFTMOST D / THE GUIDE character, not E ribbon or F lettering. Preserve D's distinctive cream rounded loop/head with small top-right tuft, two unequal cream eyes with navy pupils looking right, coral upper eyelid on right eye, broad pointing lower arm facing right and rounded lower body. Teal #087f75 background, warm cream #fff5dd body, ink navy pupils and coral eyelid. Do not redraw into owl, ghost, robot or bird; retain the reference proportions and personality closely. Use a simple separate readable Scour name where useful, no label D or THE GUIDE in applications. Logo should remain recognizable in every scene.
+Brand voice welcoming, smart, easy for families; headline exactly "Find the right school for you." Secondary exactly "Your needs. Your school." Use free access claim only, no invented government endorsement, partner seals, guarantees or admitted-student claims. Campus photos and all results illustrative fictional samples, discreet "Demo schools" label in application. Domain shown only "scour.example" (placeholder, not a registered domain). English text cleanly spelled. These are concept mockups, no real campaigns.
+LANDSCAPE high-resolution photographic presentation, 2x2 equal scene panels with generous clean cream gutters and tasteful small labels. Sharp readable focal artwork, natural believable perspective and material/light, professional cohesive art direction. No giant explanatory paragraphs or floating extra logo redesigns.
+Four panels labeled "BILLBOARD", "PHONE APP", "DISPLAY AD", "WEBSITE".
+1 BILLBOARD: realistic large roadside billboard in a Kigali-like urban streetscape daytime, distant cars and tropical trees, no recognizable real school or invented institutional endorsement. Teal ad, large exact D guide cream logo on right, short headline left in cream, small Scour name, "Explore schools for free" and scour.example. High contrast and simple from distance.
+2 PHONE APP: close frontal premium smartphone on cream studio background, screen shows Scour school search mobile interface, teal D app icon in header with Scour, headline, editable natural-language query "A secondary school near Kigali within my budget", coral Search button, two fictional demo result cards, useful location and fee fields. Calm readable ivory/teal UI, friendly D loading/help character small.
+3 DISPLAY AD: a conceptual Google Display advertisement shown in a plausible generic article browser side column. Banner teal, D character, concise "Find your school fit." and cream/coral "Explore free" button. Mark small "Ad" on placement. Do not show false live campaign dashboard or reach statistics.
+4 WEBSITE: desktop browser home page on stylish laptop, D header icon, Scour name, large headline, clean natural-language search bar, editable filters location/budget/level, three demo campus school cards. Teal/cream modern polished UI, coral CTA; realistic screen details large enough to see.
+
+### Sheet 2
+
+Use case: product-mockup. Create a premium realistic brand application presentation for SCOUR, a free Rwanda school-choice app.
+REFERENCE IMAGE ROLE: exact logo identity reference. Use ONLY the LEFTMOST D / THE GUIDE character, not E ribbon or F lettering. Preserve D's distinctive cream rounded loop/head with small top-right tuft, two unequal cream eyes with navy pupils looking right, coral upper eyelid on right eye, broad pointing lower arm facing right and rounded lower body. Teal #087f75 background, warm cream #fff5dd body, ink navy pupils and coral eyelid. Do not redraw into owl, ghost, robot or bird; retain the reference proportions and personality closely. Use a simple separate readable Scour name where useful, no label D or THE GUIDE in applications. Logo should remain recognizable in every scene.
+Brand voice welcoming, smart, easy for families; headline exactly "Find the right school for you." Secondary exactly "Your needs. Your school." Use free access claim only, no invented government endorsement, partner seals, guarantees or admitted-student claims. Campus photos and all results illustrative fictional samples, discreet "Demo schools" label in application. Domain shown only "scour.example" (placeholder, not a registered domain). English text cleanly spelled. These are concept mockups, no real campaigns.
+LANDSCAPE high-resolution photographic presentation, 2x2 equal scene panels with generous clean cream gutters and tasteful small labels. Sharp readable focal artwork, natural believable perspective and material/light, professional cohesive art direction. No giant explanatory paragraphs or floating extra logo redesigns.
+Four panels labeled "GOOGLE SEARCH CONCEPT", "T-SHIRTS & HOODIE", "TOTE & CAP", "SOCIAL POST".
+1 GOOGLE SEARCH CONCEPT: close-up straight-on desktop browser with recognisable conceptual Google search page, query "find the right school Rwanda", a clearly labeled "Sponsored" Scour text ad followed by a Scour organic search result. D guide logo as a small favicon. Ad headline "Scour | Find Your School Fit", placeholder URL scour.example, description "Explore school options around your needs. Free to use." Organic headline "Scour — Find the right school for you". This is simulated appearance, not guaranteed placement, no invented rankings/badges/statistics.
+2 T-SHIRTS & HOODIE: realistic clothing studio scene, cream T-shirt front with faithful teal D guide and navy/coral eyes large tasteful chest graphic, small Scour name below; teal hoodie beside it with cream D guide mark small left chest, clean screen-print detail, rich cotton texture, no text printed as concept labels.
+3 TOTE & CAP: cream canvas tote on bench, faithful large teal D guide mark with cream counter/eye highlights and coral eyelid, small Scour name; teal cap with cream embroidered D guide, navy eyes/coral detail, realistic fabric and stitch texture. Do not introduce alternate silhouette.
+4 SOCIAL POST: conceptual social ad on smartphone or framed square flat artwork, teal/cream/coral campaign, faithful expressive D logo, headline "Your needs. Your school.", small "Find your fit with Scour", call to action "Explore free". Tiny generic app/social controls, no real account or fabricated follower counts.
+

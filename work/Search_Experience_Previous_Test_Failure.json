@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "name": "Official logo loads",
+      "pass": true
+    },
+    {
+      "name": "Reference homepage headline",
+      "pass": true
+    },
+    {
+      "name": "Three homepage controls",
+      "pass": true
+    },
+    {
+      "name": "Search is clean directory route",
+      "pass": true
+    },
+    {
+      "name": "Preset is editable natural language",
+      "pass": true
+    },
+    {
+      "name": "Readable search progress",
+      "pass": true
+    },
+    {
+      "name": "Results show matches",
+      "pass": true
+    },
+    {
+      "name": "Known and unknown fees stay separate",
+      "pass": true
+    },
+    {
+      "name": "Reasons provided on school cards",
+      "pass": true
+    },
+    {
+      "name": "Exact known fixture matching",
+      "pass": true
+    },
+    {
+      "name": "Saving new cards reaches old shortlist",
+      "pass": true
+    },
+    {
+      "name": "Cancel prevents stale results",
+      "pass": true
+    },
+    {
+      "name": "Cancelled request retained",
+      "pass": true
+    },
+    {
+      "name": "Cancelled search stays idle after reload",
+      "pass": true
+    },
+    {
+      "name": "Editing during search cancels old response",
+      "pass": true
+    },
+    {
+      "name": "New editable request controls results",
+      "pass": true
+    },
+    {
+      "name": "Incomplete request gets clarification",
+      "pass": true
+    },
+    {
+      "name": "Blank budget not silently zero",
+      "pass": true
+    },
+    {
+      "name": "Explicit no budget limit accepted",
+      "pass": true
+    },
+    {
+      "name": "Unsupported needs are not ignored",
+      "pass": true
+    },
+    {
+      "name": "Partial results need explicit consent",
+      "pass": true
+    },
+    {
+      "name": "Zero budget kept with actionable empty state",
+      "pass": true
+    },
+    {
+      "name": "Parser decimal million",
+      "pass": true
+    },
+    {
+      "name": "Parser ambiguous two budgets",
+      "pass": true
+    },
+    {
+      "name": "Parser negative budget",
+      "pass": true
+    },
+    {
+      "name": "Parser explicit multiple types",
+      "pass": true
+    },
+    {
+      "name": "Parser year/term ambiguity",
+      "pass": true
+    },
+    {
+      "name": "Exact budget boundary included",
+      "pass": true
+    },
+    {
+      "name": "Unrecognized requirement is not silently ignored",
+      "pass": true
+    }
+  ],
+  "error": "page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#searchResultsHeading') to be visible\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <h2 tabindex=\"-1\" id=\"searchResultsHeading\">No confirmed matches for these needs yet.</h2>\u001b[22m\n"
+}

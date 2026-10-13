@@ -1,0 +1,14 @@
+{
+  "document": "Docs/02-Analysis/Word/Scour_Product_Requirements_Document.docx",
+  "date": "2026-10-06",
+  "pages": 8,
+  "source_word_body_parity": "passed",
+  "docx_package_integrity": "passed",
+  "downloads_samefile": "passed",
+  "visual_review_pages": [1,2,3,4,5,6,7,8],
+  "visual_review": "passed: no clipping or overlapping content; table headers repeat across pages",
+  "renderer": "isolated native Microsoft Word PDF export and bundled PDFium",
+  "standard_renderer": "unavailable: soffice.exe missing",
+  "browser_tests": "not rerun: documents-only task",
+  "status": "working product baseline for founder review"
+}

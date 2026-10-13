@@ -1,0 +1,369 @@
+{
+  "checks": [
+    {
+      "name": "76 app/school HTML routes retained",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure admin.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure assistant.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure claim.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure compare.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure corrections.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure coverage.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure dashboard.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure discover.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure fees-edit.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure fit-profile.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure for-schools.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure guide.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure guides.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure imports.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure index.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure privacy.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure profile-edit.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure programmes-edit.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure report.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure review.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/amahoro-learning-academy.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/icyizere-academy.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/ikiraro-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/imizi-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/intambwe-boarding-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/inyenyeri-technical-institute.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/inzira-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/isoko-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/ubumwe-community-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umucyo-community-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-1-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-10-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-11-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-12-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-13-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-14-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-15-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-16-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-17-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-18-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-19-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-2-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-20-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-21-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-22-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-23-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-24-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-25-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-26-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-27-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-28-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-29-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-3-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-30-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-31-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-32-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-33-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-34-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-35-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-36-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-37-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-38-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-4-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-5-primary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-6-early-years.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-7-technical-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-8-university.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/umuryango-9-secondary-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/urugero-international-school.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure schools/urwibutso-training-college.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure search/index.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure settings.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure shortlist.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure sign-in.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure submissions.html",
+      "pass": true
+    },
+    {
+      "name": "Route renders without failure visit.html",
+      "pass": true
+    },
+    {
+      "name": "Ctrl Enter runs search",
+      "pass": true
+    },
+    {
+      "name": "New result card connects to existing comparison",
+      "pass": true
+    },
+    {
+      "name": "Missing-field clarification retains exact extra need",
+      "pass": true
+    },
+    {
+      "name": "Extra need remains unassessed after clarification",
+      "pass": true
+    },
+    {
+      "name": "Search failure offers retry without losing query",
+      "pass": true
+    },
+    {
+      "name": "Search retry recovers",
+      "pass": true
+    },
+    {
+      "name": "Browser back restores previous query and results",
+      "pass": true
+    },
+    {
+      "name": "Live progress is not hidden by a busy ancestor",
+      "pass": true
+    },
+    {
+      "name": "Landscape homepage no overflow",
+      "pass": true
+    },
+    {
+      "name": "Landscape search no overflow",
+      "pass": true
+    },
+    {
+      "name": "Search root-font scaling does not overflow",
+      "pass": true
+    },
+    {
+      "name": "Mobile navigation works",
+      "pass": true
+    },
+    {
+      "name": "Mobile dialog Escape closes",
+      "pass": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "errors": []
+}
