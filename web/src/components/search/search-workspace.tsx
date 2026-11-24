@@ -14,7 +14,7 @@ import {
   type ClarificationField,
 } from '@/domain/needs';
 import { api, describeFailure, type InterpretResponse, type SearchResponse } from '@/lib/api';
-import { takeHandoff } from '@/lib/search-handoff';
+import { takeHandoff, type Handoff } from '@/lib/search-handoff';
 import { Button } from '../ui/button';
 import { GuideMark } from '../ui/guide';
 import { Icon } from '../ui/icon';
@@ -75,6 +75,7 @@ export function SearchWorkspace({
   const [editorKey, setEditorKey] = useState(0);
 
   const controller = useRef<AbortController | null>(null);
+  const handoffRef = useRef<Handoff | null | undefined>(undefined);
   const runToken = useRef(0);
   // Source of truth for "the latest needs" inside async callbacks; updated together with setNeeds.
   const needsRef = useRef(needs);
@@ -156,7 +157,10 @@ export function SearchWorkspace({
   // sessionStorage is only readable after hydration, so restoring state here (once) is intentional.
   /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const handoff = takeHandoff();
+    // takeHandoff deletes the stored copy, so keep it on the instance: Strict Mode's simulated remount
+    // aborts the first request (cleanup below) and must be able to start it again.
+    if (handoffRef.current === undefined) handoffRef.current = takeHandoff();
+    const handoff = handoffRef.current;
     if (handoff?.kind === 'text') {
       setText(handoff.text);
       void readSentence(handoff.text);
@@ -253,163 +257,212 @@ export function SearchWorkspace({
             : '';
 
   return (
-    <div className="grid gap-8">
-      <form
-        className="rounded-[18px] border border-line bg-field p-4 shadow-[0_8px_24px_#123d3510]"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void readSentence(text);
-        }}
-      >
-        <label htmlFor="search-request" className="text-xs font-bold">
-          Describe the school you’re looking for
-        </label>
-        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end">
-          <textarea
-            id="search-request"
-            rows={3}
-            maxLength={MAX_REQUEST_TEXT}
-            value={text}
-            onChange={(e) => {
-              startRun();
-              const next = {
-                ...needsRef.current,
-                needsVersion: needsRef.current.needsVersion + 1,
-                partialAcknowledgedForVersion: null,
-              };
-              needsRef.current = next;
-              setNeeds(next);
-              setPhase('idle');
-              setText(e.target.value);
-              setTextError('');
+    <>
+      <div className="bg-cream">
+        <div className="container-page grid items-end gap-6 pt-8 pb-8 md:grid-cols-[minmax(0,1fr)_auto] md:pb-10">
+          <form
+            className="min-w-0"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void readSentence(text);
             }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
-                e.preventDefault();
-                void readSentence(text);
-              }
-            }}
-            aria-describedby="search-request-help"
-            aria-invalid={textError ? true : undefined}
-            placeholder="e.g. A day secondary school in Gasabo under 250,000 RWF per term, with learning support"
-            className="min-h-24 w-full resize-y px-3 py-2"
-          />
-          {busy ? (
-            <Button onClick={cancel} className="sm:w-40">
-              Cancel
-            </Button>
-          ) : (
-            <button
-              type="submit"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-coral px-6 font-extrabold text-on-coral hover:bg-coral-hover sm:w-44"
-            >
-              <Icon name="search" /> {response ? 'Update search' : 'Search'}
-            </button>
-          )}
+          >
+            <h1 className="text-[clamp(28px,3.6vw,44px)]">
+              <label htmlFor="search-request">Describe the school you’re looking for</label>
+            </h1>
+            <p className="mt-2 max-w-2xl text-[15px] leading-7 text-muted">
+              Write it your way. Scour shows what it understood, checks published facts and says plainly what
+              still needs a school&apos;s confirmation.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 rounded-[20px] border border-line bg-field p-3 shadow-[0_12px_32px_-24px_rgba(16,46,67,0.5)] sm:flex-row sm:items-end">
+              <textarea
+                id="search-request"
+                rows={2}
+                maxLength={MAX_REQUEST_TEXT}
+                value={text}
+                onChange={(e) => {
+                  startRun();
+                  const next = {
+                    ...needsRef.current,
+                    needsVersion: needsRef.current.needsVersion + 1,
+                    partialAcknowledgedForVersion: null,
+                  };
+                  needsRef.current = next;
+                  setNeeds(next);
+                  setPhase('idle');
+                  setText(e.target.value);
+                  setTextError('');
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    e.preventDefault();
+                    void readSentence(text);
+                  }
+                }}
+                aria-describedby="search-request-help"
+                aria-invalid={textError ? true : undefined}
+                placeholder="e.g. A day secondary school in Gasabo under 250,000 RWF per term, with learning support"
+                className="min-h-16 w-full resize-y border-0 bg-transparent px-2 py-2 text-[15px] focus:border-0"
+              />
+              {busy ? (
+                <Button onClick={cancel} className="sm:w-40">
+                  Cancel
+                </Button>
+              ) : (
+                <button
+                  type="submit"
+                  className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-[14px] bg-coral px-6 font-extrabold text-on-coral hover:bg-coral-hover sm:w-44"
+                >
+                  <Icon name="search" /> {response ? 'Update search' : 'Search'}
+                </button>
+              )}
+            </div>
+            <p id="search-request-help" className="mt-2 text-xs text-muted">
+              {text.length}/{MAX_REQUEST_TEXT} characters · Ctrl+Enter to search · Leave out names and
+              personal details; they aren’t needed.
+            </p>
+            {textError && (
+              <p role="alert" className="mt-1 text-sm font-bold text-stop-ink">
+                {textError}
+              </p>
+            )}
+            {extractor && !extractor.live && (
+              <p className="mt-2 text-xs font-bold text-warn-ink">{extractor.label}</p>
+            )}
+          </form>
+          <GuideMark size={120} tile className="hidden -rotate-3 md:grid" />
         </div>
-        <p id="search-request-help" className="mt-2 text-xs text-muted">
-          {text.length}/{MAX_REQUEST_TEXT} characters · Ctrl+Enter to search · Avoid names or personal
-          details: they aren’t needed.
-        </p>
-        {textError && (
-          <p role="alert" className="mt-1 text-sm font-bold text-stop-ink">
-            {textError}
-          </p>
-        )}
-        {extractor && !extractor.live && (
-          <p className="mt-2 text-xs font-bold text-warn-ink">{extractor.label}</p>
-        )}
-      </form>
+      </div>
 
       <p role="status" aria-live="polite" className="sr-only">
         {statusText}
       </p>
 
-      {busy && (
-        <div className="flex flex-col items-center gap-3 py-6 text-center" aria-hidden="true">
-          <GuideMark size={88} tile className="motion-safe:animate-pulse" />
-          <p className="font-heading text-lg font-black">{statusText}</p>
-        </div>
-      )}
+      <div className="container-page grid gap-10 py-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:items-start">
+        <div className="order-2 grid min-w-0 gap-6 lg:order-2">
+          {busy && (
+            <div
+              className="flex flex-col items-center gap-3 rounded-[20px] bg-soft/50 py-10 text-center"
+              aria-hidden="true"
+            >
+              <GuideMark size={88} tile className="motion-safe:animate-pulse" />
+              <p className="font-heading text-lg font-black">{statusText}</p>
+            </div>
+          )}
 
-      {phase === 'cancelled' && (
-        <Notice tone="info">
-          Search cancelled. Your request and needs are kept — edit them or search again.
-        </Notice>
-      )}
+          {phase === 'cancelled' && (
+            <Notice tone="info">
+              Search cancelled. Your request and needs are kept: edit them or search again.
+            </Notice>
+          )}
 
-      {error && phase === 'error' && (
-        <Notice
-          tone="error"
-          role="alert"
-          title={
-            error.during === 'reading' ? 'We couldn’t read your request' : 'We couldn’t complete the search'
-          }
-        >
-          <p>{error.message}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {error.retryable && (
-              <Button
-                onClick={() =>
-                  error.during === 'reading' ? readSentence(text) : runSearch(needsRef.current)
-                }
+          {error && phase === 'error' && (
+            <Notice
+              tone="error"
+              role="alert"
+              title={
+                error.during === 'reading'
+                  ? 'We couldn’t read your request'
+                  : 'We couldn’t complete the search'
+              }
+            >
+              <p>{error.message}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {error.retryable && (
+                  <Button
+                    onClick={() =>
+                      error.during === 'reading' ? readSentence(text) : runSearch(needsRef.current)
+                    }
+                  >
+                    Try again
+                  </Button>
+                )}
+                {error.during === 'reading' && (
+                  <Button onClick={focusEditor}>Fill in your needs instead</Button>
+                )}
+              </div>
+            </Notice>
+          )}
+
+          {response && !responseIsCurrent && !busy && (
+            <Notice tone="info" title="Your needs changed">
+              Earlier results no longer match your needs.{' '}
+              <button
+                type="button"
+                className="font-extrabold underline"
+                onClick={() => runSearch(needsRef.current)}
               >
-                Try again
-              </Button>
-            )}
-            {error.during === 'reading' && <Button onClick={focusEditor}>Fill in your needs instead</Button>}
-          </div>
-        </Notice>
-      )}
+                Update results
+              </button>
+            </Notice>
+          )}
 
-      {response && !responseIsCurrent && !busy && (
-        <Notice tone="info" title="Your needs changed">
-          Earlier results no longer match your needs.{' '}
-          <button
-            type="button"
-            className="font-extrabold underline"
+          {response && responseIsCurrent && !busy && (
+            <SearchResults
+              ref={headingRef}
+              response={response}
+              onAcknowledge={acknowledge}
+              onEdit={focusEditor}
+            />
+          )}
+
+          {!response && !busy && phase !== 'error' && (
+            <div className="grid gap-4 rounded-[20px] border border-dashed border-field-line bg-field p-6 md:p-8">
+              <p className="font-heading text-xl font-black">Your results will appear here</p>
+              <p className="max-w-xl text-sm leading-6 text-muted">
+                Describe the school above, or set your level, area and budget in <strong>Your needs</strong>.
+                Scour only checks published facts and never widens your area or raises your budget for you.
+              </p>
+              <ul className="grid gap-2 text-sm sm:grid-cols-3">
+                {['Level and area first', 'Budget per term or year', 'Day or boarding'].map((t, i) => (
+                  <li key={t} className="flex items-center gap-2 rounded-[12px] bg-soft/60 px-3 py-2">
+                    <span className="grid size-6 place-items-center rounded-full bg-teal text-xs font-black text-white">
+                      {i + 1}
+                    </span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <section
+          aria-labelledby="needs-heading"
+          ref={editorRef}
+          className="order-3 min-w-0 scroll-mt-28 lg:order-1"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="needs-heading" className="text-xl">
+                Your needs
+              </h2>
+              <p className="text-sm text-muted">
+                Check what we understood. Nothing changes unless you change it.
+              </p>
+            </div>
+          </div>
+          <div className="mt-4">
+            <NeedsEditor
+              needs={needs}
+              areas={areas}
+              missing={missing}
+              fieldErrors={fieldErrors}
+              budgetHint={budgetHint}
+              resetKey={editorKey}
+              onChange={editNeeds}
+            />
+          </div>
+          <Button
+            variant="teal"
+            disabled={busy}
             onClick={() => runSearch(needsRef.current)}
+            className="mt-4 w-full"
           >
-            Update results
-          </button>
-        </Notice>
-      )}
-
-      {response && responseIsCurrent && !busy && (
-        <SearchResults
-          ref={headingRef}
-          response={response}
-          onAcknowledge={acknowledge}
-          onEdit={focusEditor}
-        />
-      )}
-
-      <section aria-labelledby="needs-heading" ref={editorRef} className="scroll-mt-28">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 id="needs-heading" className="text-2xl">
-              Your needs
-            </h2>
-            <p className="text-sm text-muted">
-              Check what we understood. Change anything; nothing changes unless you change it.
-            </p>
-          </div>
-          <Button variant="teal" disabled={busy} onClick={() => runSearch(needsRef.current)}>
             {response ? 'Update results' : 'Search with these needs'}
           </Button>
-        </div>
-        <div className="mt-4">
-          <NeedsEditor
-            needs={needs}
-            areas={areas}
-            missing={missing}
-            fieldErrors={fieldErrors}
-            budgetHint={budgetHint}
-            resetKey={editorKey}
-            onChange={editNeeds}
-          />
-        </div>
-      </section>
-    </div>
+        </section>
+      </div>
+    </>
   );
 }

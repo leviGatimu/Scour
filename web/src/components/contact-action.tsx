@@ -32,7 +32,7 @@ export function ContactAction({
   const dialog = useRef<HTMLDialogElement>(null);
   if (routes.length === 0) {
     return (
-      <p className="rounded-[12px] bg-warn-bg px-4 py-3 text-sm text-warn-ink">
+      <p className="rounded-[12px] bg-warn-bg px-4 py-3 text-xs leading-5 text-warn-ink">
         No reviewed contact route is published for this campus yet. Scour only shows contacts that have been
         checked.
       </p>
@@ -43,9 +43,9 @@ export function ContactAction({
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="min-h-12 w-full rounded-[12px] bg-coral font-extrabold text-on-coral hover:bg-coral-hover"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-[12px] border border-line bg-field text-[13px] font-extrabold hover:bg-soft"
       >
-        Contact the school
+        School&apos;s own contact details
       </button>
       <dialog
         ref={dialog}

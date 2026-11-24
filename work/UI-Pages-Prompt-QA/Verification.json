@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-13",
+  "prompt": "C:\\Users\\user\\Downloads\\scour\\Docs\\04-Development\\Scour_Claude_UI_and_Pages_Prompt.md",
+  "sections": 15,
+  "existing_referenced_docs": 12,
+  "current_nextjs_page_families": [
+    "/",
+    "/compare",
+    "/coverage",
+    "/for-schools",
+    "/guides",
+    "/imports",
+    "/privacy",
+    "/report",
+    "/review",
+    "/review/corrections",
+    "/review/evidence",
+    "/schools",
+    "/schools/[slug]",
+    "/search",
+    "/security",
+    "/settings",
+    "/shortlist",
+    "/sign-in",
+    "/visit",
+    "/workspace"
+  ],
+  "existing_route_coverage": "passed",
+  "required_auth_admin_module_coverage": "passed",
+  "server_secret_values": "absent",
+  "changes": "prompts and index only; no application or database mutations",
+  "app_tests": "not run: prompt-authoring task; prior results are labelled handoff reports"
+}

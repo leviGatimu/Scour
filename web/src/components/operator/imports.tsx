@@ -34,7 +34,7 @@ export function Imports({
     }
   }
   return (
-    <div className="grid gap-6 py-8">
+    <div className="grid gap-6">
       {error && (
         <Notice tone="error" role="alert">
           {error}
@@ -54,7 +54,7 @@ export function Imports({
           });
         }}
       >
-        <h2 className="text-2xl">Stage permitted changes</h2>
+        <h2 className="text-xl">Stage permitted changes</h2>
         <p className="text-sm text-muted">
           Use this for existing offering and fee updates. Every row needs a current published version,
           applicable reviewed evidence and a reason. New institutions require a separate identity/source
@@ -92,7 +92,7 @@ export function Imports({
         <summary className="min-h-11 cursor-pointer font-bold">
           Published identifiers for preparing the batch
         </summary>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="min-w-[720px] text-left text-xs">
             <caption className="sr-only">Offering and evidence identifiers</caption>
             <thead>
@@ -119,7 +119,7 @@ export function Imports({
         </div>
       </details>
       <section className="grid gap-4">
-        <h2 className="text-2xl">Staged batches</h2>
+        <h2 className="text-xl">Staged batches</h2>
         {!data.batches.length && (
           <p className="text-sm text-muted">No batches visible within your current authority.</p>
         )}

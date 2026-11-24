@@ -8,7 +8,7 @@ export function Evidence({ schools }: { schools: { id: string; name: string }[] 
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   return (
-    <div className="grid max-w-2xl gap-4 py-8">
+    <div className="grid max-w-2xl gap-4">
       <Notice title="Scope, source rights and two-factor verification required">
         Record only evidence you have independently reviewed. Source references and permission notes remain in
         the private audit trail. Public summaries must contain no personal information. This local catalogue

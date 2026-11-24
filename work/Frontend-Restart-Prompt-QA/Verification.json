@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-14",
+  "prompt": "C:\\Users\\user\\Downloads\\scour\\Docs\\04-Development\\Scour_Claude_Frontend_Restart_Prompt.md",
+  "sections": 12,
+  "existing_document_refs": 10,
+  "mapped_view_ids": 57,
+  "coverage": "all seven ID groups explicitly required",
+  "secret_values": "absent",
+  "scope": "complete frontend/UX rebuild, existing backend preserved",
+  "app_changes": "none",
+  "app_tests": "not run; prompt authoring only"
+}

@@ -35,7 +35,11 @@ test('T-FR01: a guest goes from home to comparison without an account', async ({
 
   await page.goBack();
   await page.getByRole('button', { name: /^Compare Amahoro Learning Academy/ }).click();
-  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Compare' }).click();
+  // Compare is a selection task: the comparison tray appears once something is chosen.
+  await page
+    .getByRole('region', { name: 'Comparison selection' })
+    .getByRole('link', { name: 'Open comparison' })
+    .click();
   const table = page.getByRole('table');
   await expect(table.getByRole('columnheader', { name: /Umucyo Community School/ })).toBeVisible();
   await expect(table.getByRole('columnheader', { name: /Amahoro Learning Academy/ })).toBeVisible();
@@ -162,7 +166,7 @@ test('T-FR06: a multi-campus institution keeps fees tied to the selected campus 
 
 test('T-FR09: synthetic contacts are reviewed but cannot be opened', async ({ page }) => {
   await page.goto('/schools/amahoro-learning-academy');
-  await page.getByRole('button', { name: 'Contact the school' }).click();
+  await page.getByRole('button', { name: "School's own contact details" }).click();
   const dialog = page.getByRole('dialog', { name: /Before you contact/ });
   await expect(dialog.getByText(/not a real contact and cannot be opened/)).toBeVisible();
   await page.keyboard.press('Escape');

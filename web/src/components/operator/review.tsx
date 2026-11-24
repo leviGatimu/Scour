@@ -28,14 +28,7 @@ export function Review({ initial, records }: { initial: WorkspaceData; records: 
   const claims = data.claims.filter((c) => c.applicant_id !== data.userId && c.status === 'pending');
   const proposals = data.proposals.filter((p) => p.author_id !== data.userId && p.status === 'submitted');
   return (
-    <div className="grid gap-6 py-8">
-      <nav aria-label="Review workspace" className="flex flex-wrap gap-2">
-        <ButtonLink href="/workspace">School workspace</ButtonLink>
-        <ButtonLink href="/security">Two-factor authentication</ButtonLink>
-        <ButtonLink href="/review/corrections">Corrections</ButtonLink>
-        <ButtonLink href="/review/evidence">Record reviewed evidence</ButtonLink>
-        <ButtonLink href="/imports">Import staging</ButtonLink>
-      </nav>
+    <div className="grid gap-6">
       <Notice title="Independent authority and MFA required">
         This queue shows only institutions assigned to your reviewer account after two-factor verification.
         Personal claims and your own proposals cannot be approved by you. Empty queues may mean no assignment
@@ -48,7 +41,7 @@ export function Review({ initial, records }: { initial: WorkspaceData; records: 
       )}
       {message && <Notice role="status">{message}</Notice>}
       <section className="grid gap-4">
-        <h2 className="text-2xl">Authority claims</h2>
+        <h2 className="text-xl">Authority claims</h2>
         {!claims.length && <p className="text-sm text-muted">No pending claims in your authorised queue.</p>}
         {claims.map((c) => (
           <form
@@ -69,7 +62,13 @@ export function Review({ initial, records }: { initial: WorkspaceData; records: 
               {records.find((r) => r.institution.id === c.institution_id)?.institution.name ??
                 c.institution_id}
             </h3>
-            <p className="text-sm">Requested authority: {c.campus_id?(records.find(r=>r.campus.id===c.campus_id)?.campus.name??c.campus_id)+' only':'All campuses of this institution'}</p><p className="text-sm">Claimed role: {c.role_description}</p>
+            <p className="text-sm">
+              Requested authority:{' '}
+              {c.campus_id
+                ? (records.find((r) => r.campus.id === c.campus_id)?.campus.name ?? c.campus_id) + ' only'
+                : 'All campuses of this institution'}
+            </p>
+            <p className="text-sm">Claimed role: {c.role_description}</p>
             <p className="text-sm">Applicant information: {c.authority_note}</p>
             <label className="grid gap-1 text-sm font-bold">
               Independent confirmation and source
@@ -91,7 +90,7 @@ export function Review({ initial, records }: { initial: WorkspaceData; records: 
         ))}
       </section>
       <section className="grid gap-4">
-        <h2 className="text-2xl">Changes awaiting review</h2>
+        <h2 className="text-xl">Changes awaiting review</h2>
         {!proposals.length && (
           <p className="text-sm text-muted">No submitted proposals in your authorised queue.</p>
         )}
@@ -189,7 +188,7 @@ export function Review({ initial, records }: { initial: WorkspaceData; records: 
         })}
       </section>
       <section className="grid gap-3">
-        <h2 className="text-2xl">Approved school assignments</h2>
+        <h2 className="text-xl">Approved school assignments</h2>
         {data.memberships
           .filter((m) => m.user_id !== data.userId && !m.revoked_at)
           .map((m) => (

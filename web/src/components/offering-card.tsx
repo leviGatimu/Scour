@@ -1,9 +1,12 @@
 import Link from 'next/link';
+import type { EducationLevel } from '@/domain/catalogue';
 import type { CostSummaryJson } from '@/domain/matching/cost';
 import type { ConstraintOutcome } from '@/domain/matching/evaluate';
+import { photoFor } from '@/lib/imagery';
 import { LEVEL_LABEL, MODE_LABEL, TYPE_LABEL, costHeadline } from '@/lib/format';
 import { SelectionControls } from './selection-controls';
 import { Icon } from './ui/icon';
+import { Photo } from './ui/photo';
 
 export interface OfferingCardData {
   offeringId: string;
@@ -21,42 +24,54 @@ export interface OfferingCardData {
 const OUTCOME_ICON = { met: 'check', not_met: 'close', unknown: 'question' } as const;
 const OUTCOME_TEXT = { met: 'Met', not_met: 'Not met', unknown: 'Needs confirmation' } as const;
 
-/** School option card. The landscape header is illustrative; no photograph implies a real campus. */
+/**
+ * School option card. The photo is illustrative (labelled) and chosen by level, never a claim about the
+ * real campus. Cost never shows a missing fee as a number.
+ */
 export function OfferingCard({
   data,
   headingLevel = 'h3',
+  priority = false,
 }: {
   data: OfferingCardData;
   headingLevel?: 'h2' | 'h3';
+  priority?: boolean;
 }) {
   const Heading = headingLevel;
   const cost = costHeadline(data.cost);
   const href = `/schools/${data.slug}?offering=${data.offeringId}`;
   return (
-    <article className="flex flex-col overflow-hidden rounded-[16px] border border-line bg-field">
-      <div
-        aria-hidden
-        className="h-16 bg-[linear-gradient(170deg,var(--color-cream)_45%,#9bcfc4_46%,#9bcfc4_68%,var(--color-teal)_69%)]"
-      />
+    <article className="group/card flex flex-col overflow-hidden rounded-[18px] border border-line bg-field transition-shadow hover:shadow-[0_18px_40px_-28px_rgba(16,46,67,0.45)]">
+      <Link href={href} tabIndex={-1} aria-hidden className="block">
+        <Photo
+          photo={photoFor(data.level as EducationLevel, data.slug)}
+          sizes="(min-width: 1280px) 380px, (min-width: 768px) 45vw, 100vw"
+          priority={priority}
+          decorative
+          className="transition-transform duration-300 group-hover/card:scale-[1.01]"
+        />
+      </Link>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[11px] font-extrabold tracking-wide text-teal-dark uppercase">
           {TYPE_LABEL[data.institutionType]} · {LEVEL_LABEL[data.level]} · {MODE_LABEL[data.mode]}
         </p>
-        <Heading className="mt-1.5 text-lg">
+        <Heading className="mt-1.5 text-[19px] leading-snug">
           <Link href={href} className="underline-offset-2 hover:underline">
             {data.institutionName}
           </Link>
         </Heading>
-        <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted">
+        <p className="mt-1.5 flex items-center gap-1.5 text-[13px] text-muted">
           <Icon name="pin" className="size-3.5" />
           {data.areaLabel}
         </p>
-        <p className="mt-1 text-[13px] text-muted">{data.programmeName}</p>
+        <p className="mt-0.5 text-[13px] text-muted">{data.programmeName}</p>
 
-        <div className="mt-4 rounded-[12px] bg-[#f0f4ee] px-4 py-3">
+        <div className="mt-4 rounded-[12px] bg-soft/70 px-4 py-3">
           <p className="text-xs text-muted">{cost.label}</p>
-          <p className="font-heading text-[22px] font-extrabold">{cost.value}</p>
-          {cost.note && <p className="text-xs text-warn-ink">{cost.note}. Affordability is not confirmed.</p>}
+          <p className="font-heading text-[22px] leading-tight font-black">{cost.value}</p>
+          {cost.note && (
+            <p className="mt-0.5 text-xs text-warn-ink">{cost.note}. Affordability is not confirmed.</p>
+          )}
         </div>
 
         {data.constraints && data.constraints.length > 0 && (
@@ -84,10 +99,10 @@ export function OfferingCard({
           />
           <Link
             href={href}
-            className="inline-flex min-h-10 items-center gap-1.5 text-[13px] font-extrabold text-teal-dark hover:underline"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] px-2 text-[13px] font-extrabold text-teal-dark hover:bg-soft"
           >
-            View school <Icon name="arrow" />
-            <span className="sr-only">: {data.institutionName}</span>
+            View <Icon name="arrow" />
+            <span className="sr-only"> {data.institutionName}</span>
           </Link>
         </div>
       </div>

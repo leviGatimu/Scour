@@ -22,3 +22,6 @@ This is the main project folder. C:\Users\user\Downloads\scour exposes the same 
 In document phases, `Word` contains shareable documents and `Editable-Text` contains their Markdown sources. Those are intentional alternate formats, not accidental duplicated files. Update both when revising a document. Archived ZIPs are dated snapshots; use the active folders for current work.
 
 Development remains on hold. The prototype contains fictional school data and simulated services. D / The Guide is the approved logo and mascot direction. The prototype uses a clean vector redraw; the original approved reference is preserved in Branding/Official. Final brand production and similarity checks remain open.
+
+
+The 13 October referral-tracking and teacher-recruitment additions are documented in the [SDLC update](Docs/README.md#referral-and-teacher-document-update). Product scope and acceptance are defined; commercial terms, release priority and implementation remain separate.

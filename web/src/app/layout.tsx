@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
-import { Footer } from '@/components/layout/footer';
-import { Header } from '@/components/layout/header';
-import { serverEnv } from '@/server/env';
 import './globals.css';
 
 // Vendored fonts keep both build and runtime independent of Google Fonts.
@@ -28,8 +25,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#fffcf4' };
 
+/** Document frame only. Each route group supplies its own shell: public discovery, auth, or private app. */
 export default function RootLayout({ children }: LayoutProps<'/'>) {
-  const { SCOUR_ENVIRONMENT: environment } = serverEnv();
   return (
     <html lang="en" className={`${nunito.variable} ${manrope.variable}`}>
       <body className="flex min-h-dvh flex-col">
@@ -39,9 +36,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         >
           Skip to main content
         </a>
-        <Header environment={environment} />
-        <div className="flex-1">{children}</div>
-        <Footer environment={environment} />
+        {children}
       </body>
     </html>
   );

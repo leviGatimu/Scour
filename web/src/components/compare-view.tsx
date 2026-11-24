@@ -14,9 +14,12 @@ import {
   languagesLabel,
 } from '@/lib/format';
 import { comparison } from '@/lib/selection';
-import { ButtonLink } from './ui/button';
-import { GuideMark } from './ui/guide';
+import type { EducationLevel } from '@/domain/catalogue';
+import { photoFor } from '@/lib/imagery';
+import { EmptyState, Skeleton } from './ui/data';
+import { Icon } from './ui/icon';
 import { Notice } from './ui/notice';
+import { Photo } from './ui/photo';
 
 const ISSUE_TEXT: Record<string, string> = {
   different_level: 'These options are for different education levels.',
@@ -124,16 +127,14 @@ export function CompareView() {
 
   if (selection.length === 0) {
     return (
-      <div className="rounded-[20px] border border-dashed border-[#c4d6cd] bg-[#f0f5ec] px-6 py-10 text-center">
-        <GuideMark size={88} tile className="mx-auto" />
-        <h2 className="mt-4 text-2xl">Choose at least two schools to compare.</h2>
-        <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
-          Use “Compare” on school cards or school pages. You can compare up to three.
-        </p>
-        <ButtonLink href="/schools" variant="primary" className="mt-4">
-          Explore schools
-        </ButtonLink>
-      </div>
+      <EmptyState
+        title="Choose two or three schools to compare"
+        action={{ href: '/schools', label: 'Find a school' }}
+        guide
+      >
+        Use Compare on a school card or profile. Your choices stay in this browser tab, and you can compare up
+        to three at a time.
+      </EmptyState>
     );
   }
 
@@ -177,23 +178,27 @@ export function CompareView() {
         </Notice>
       )}
       {!data ? (
-        <p role="status" className="text-sm text-muted">
-          Loading comparison…
-        </p>
+        <Skeleton lines={4} />
       ) : (
         <div
-          className="overflow-x-auto rounded-[16px] border border-line"
+          className="relative overflow-x-auto rounded-[18px] border border-line bg-field"
           role="region"
           aria-label="Comparison table, scrolls sideways on small screens"
           tabIndex={0}
         >
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[720px] table-fixed text-left text-sm">
             <caption className="sr-only">Comparison of selected school options</caption>
             <thead className="bg-soft/70 align-top">
               <tr>
                 <td className="w-44 px-4 py-3" />
                 {columns.map((c) => (
-                  <th key={c.offeringId} scope="col" className="px-4 py-3">
+                  <th key={c.offeringId} scope="col" className="px-4 py-4 font-normal">
+                    <Photo
+                      photo={photoFor(c.level as EducationLevel, c.slug)}
+                      sizes="280px"
+                      decorative
+                      className="mb-3 rounded-[12px]"
+                    />
                     <Link
                       href={`/schools/${c.slug}?offering=${c.offeringId}`}
                       className="font-heading text-base font-black hover:underline"
@@ -212,6 +217,18 @@ export function CompareView() {
                     </button>
                   </th>
                 ))}
+                {columns.length < 3 && (
+                  <th scope="col" className="px-4 py-4 font-normal">
+                    <Link
+                      href="/schools"
+                      className="grid aspect-[3/2] place-items-center rounded-[12px] border border-dashed border-field-line text-center text-[13px] font-extrabold text-teal-dark hover:bg-soft"
+                    >
+                      <span className="grid justify-items-center gap-1">
+                        <Icon name="plus" className="size-5" /> Add a school
+                      </span>
+                    </Link>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody>
@@ -221,10 +238,11 @@ export function CompareView() {
                     {row.label}
                   </th>
                   {columns.map((c) => (
-                    <td key={c.offeringId} className="px-4 py-3">
+                    <td key={c.offeringId} className="px-4 py-3 break-words">
                       {row.value(c)}
                     </td>
                   ))}
+                  {columns.length < 3 && <td className="px-4 py-3" />}
                 </tr>
               ))}
             </tbody>

@@ -1,6 +1,6 @@
 # Scour Acceptance and Traceability Matrix
 
-SDLC Phase 2 Analysis | Version 0.1 draft | 5 October 2026
+SDLC Phase 2 Analysis | Version 0.2 | 13 October 2026
 
 Owner: Scour founder. Production requirements draft in simple English.
 
@@ -79,3 +79,29 @@ Review requirements, use cases, logical data rules, matching boundaries and unre
 ### Public release evidence
 
 Require passed checks for the released scope, current permitted records, approved configuration, actionable error/fallback states, support ownership, budget limits and recovery rehearsal. Document exclusions and known non-critical limitations. Any deferred requirement must have an owner and explanation; no defect is hidden by a broad “complete” label.
+
+
+## Referral and teacher module acceptance
+
+Scour Referral and Teacher Requirements defines UC10 to UC12 and FR17 to FR32. The following checks extend the existing matrix and remain Pending. Each module must pass its applicable checks and N01 to N08 before release. Existing prototype checks do not verify these additions. Record evidence using the same test record rules above.
+
+| Test and requirement | Observable check |
+| --- | --- |
+| T-FR17 FR17 | Partner and non-partner schools remain equally eligible under identical facts; no terms means no commission eligibility. |
+| T-FR18 FR18 | Without verified permitted contact or sharing consent, no introduction is sent; a valid request records exact recipient, fields and timestamp. |
+| T-FR19 FR19 | Retry creates one referral; siblings remain distinct; existing-prospect disputes and expired windows are explicit; school-origin traffic is not converted to Scour origin. |
+| T-FR20 FR20 | A visit or offer cannot become enrolment; unauthorised pass scanning exposes no personal data; delivery failure is shown accurately. |
+| T-FR21 FR21 | Missing family response stays unconfirmed; conflicting evidence blocks commission approval; school cannot submit the family's statement. |
+| T-FR22 FR22 | Concurrent approvals create at most one entitlement; unknown tuition basis blocks percentage calculation; terms changes preserve the original calculation snapshot. |
+| T-FR23 FR23 | Repeated billing actions or receipts cannot duplicate an invoice/payment; partial receipts leave a balance; refund adjustments preserve the original record. |
+| T-FR24 FR24 | Other families, schools, public URLs and AI cannot read referral details; removed roles lose access; retention/deletion preserves only justified records. |
+| T-FR25 FR25 | Teacher profile is private; another teacher cannot edit/read it; self-reported credentials do not acquire a verified label. |
+| T-FR26 FR26 | Unverified/wrong-school member cannot publish; invalid deadline fails; draft and cancelled vacancies are not advertised as open. |
+| T-FR27 FR27 | Published jobs appear on the correct school and job list; missing pay stays undisclosed; filtered results retain real vacancy facts. |
+| T-FR28 FR28 | Deadline race and concurrent retries are handled; one active application is created; submitted CV/version stays unchanged after profile edits; unsafe files are unavailable. |
+| T-FR29 FR29 | Cross-school CV access, role self-grant and stale review updates fail; authorised transitions preserve actor/history and private notes. |
+| T-FR30 FR30 | Teacher sees only their applications, can withdraw, and retains records after vacancy closure; failed notification does not lose a valid submission. |
+| T-FR31 FR31 | School-reported hire is not labelled teacher-confirmed; student commission billing cannot be triggered by a teaching application. |
+| T-FR32 FR32 | Removed school membership loses document access; signed links expire; private applicant data is absent from analytics, search and shared logs. |
+
+Rates, school agreements, evidence policy, private-file/retention arrangements and module milestones must be resolved for actual deployment. Use fictional referrals, documents and payments for initial verification; a synthetic confirmation is not production evidence.

@@ -1,38 +1,37 @@
 import Link from 'next/link';
-import { GuideMark } from '../ui/guide';
-import { NavLinks } from './nav-links';
+import { SessionAccount } from './account-menu';
+import { Logo } from './logo';
+import { MobileNav, NavLinks } from './nav-links';
 import { SavedCount } from './saved-count';
 
-export function Header({ environment }: { environment: 'synthetic' | 'production' }) {
+export function DemoBanner({ assistantConnected }: { assistantConnected: boolean }) {
   return (
-    <>
-      {environment === 'synthetic' && (
-        <p className="bg-[#eaf2e9] px-4 py-1.5 text-center text-xs text-[#365b54]">
-          Demonstration catalogue · All schools and facts are fictional · No AI is connected
-        </p>
-      )}
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="container-page flex min-h-[72px] flex-wrap items-center gap-x-6 gap-y-2 py-2">
+    <p className="bg-[#eaf2e9] px-4 py-1.5 text-center text-xs text-[#365b54]">
+      Demonstration: all schools, people and facts are fictional ·{' '}
+      {assistantConnected ? 'AI assistant connected' : 'Sentence search uses labelled keyword rules, not AI'}
+    </p>
+  );
+}
+
+/** Public discovery header. Private workspaces use AppHeader instead. */
+export function Header({ hasSessionCookie }: { hasSessionCookie: boolean }) {
+  return (
+    <header className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+      <div className="container-page flex min-h-[68px] items-center gap-3 md:gap-6">
+        <MobileNav />
+        <Logo />
+        <NavLinks />
+        <div className="ml-auto flex items-center gap-1">
           <Link
-            href="/"
-            className="flex items-center gap-2.5 font-heading text-[28px] font-black tracking-[-0.05em]"
-            aria-label="Scour home"
+            href="/for-schools"
+            className="hidden min-h-11 items-center rounded-[12px] px-3 text-[13px] font-bold text-muted hover:bg-soft hover:text-ink lg:inline-flex"
           >
-            <GuideMark size={42} tile />
-            <span>Scour</span>
+            For schools
           </Link>
-          <NavLinks />
-          <div className="ml-auto flex items-center gap-1">
-            <SavedCount />
-            <Link
-              href="/for-schools"
-              className="hidden rounded-[12px] px-3 py-2 text-[13px] font-extrabold hover:bg-soft sm:inline-flex"
-            >
-              For schools
-            </Link>
-          </div>
+          <SavedCount />
+          <SessionAccount hasSessionCookie={hasSessionCookie} />
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 }

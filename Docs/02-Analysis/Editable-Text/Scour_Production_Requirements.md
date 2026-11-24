@@ -1,6 +1,6 @@
 # Scour Production Requirements
 
-SDLC Phase 2 Analysis | Version 0.1 draft | 5 October 2026
+SDLC Phase 2 Analysis | Version 0.2 | 13 October 2026
 
 Owner: Scour founder. Production requirements draft in simple English.
 
@@ -58,7 +58,32 @@ Must means required before releasing the affected journey. Should means useful b
 
 ### Should and later capabilities
 
-A shareable non-personal short list is a Should feature. Saved searches, notifications, native clients and optional institutional tools are Later until requirements and privacy decisions support them. Do not collect learner identities merely to support a first search.
+A shareable non-personal short list is a Should feature. Saved searches, notifications, native clients and further institutional tools are Later until requirements and privacy decisions support them. Referral and teacher recruitment are now specified additions below; their delivery priority remains open. Do not collect learner identities merely to support a first search.
+
+## Referral and teacher additions FR17 to FR32
+
+Scour Referral and Teacher Requirements is the detailed module specification, including new use cases, data/privacy rules and T-FR17 to T-FR32 acceptance cases. It extends this specification and the supporting data, journey, integration and quality documents for these modules. The original FR01 to FR16 and N01 to N08 remain valid. These new requirements are Must before releasing their module, not an automatic expansion of the first school-choice release.
+
+| Requirement | Required behaviour |
+| --- | --- |
+| FR17 | Scope partner terms and disclose referrals without affecting free choice or rank. |
+| FR18 | Register a verified permitted contact and consented introduction to a named school. |
+| FR19 | Preserve origin and school acknowledgment; resolve duplicates and pre-existing prospects. |
+| FR20 | Show real referral progress; visits, offers and failed delivery are not enrolment. |
+| FR21 | Review school evidence and family statements; hold unknown or disputed outcomes. |
+| FR22 | Qualify and calculate at most one commission per eligible enrolment under saved terms. |
+| FR23 | Invoice approved commissions and reconcile actual payments and adjustments safely. |
+| FR24 | Protect referral details, evidence, access, retention and operational history. |
+| FR25 | Provide teacher accounts and private profiles with accurate qualification labels. |
+| FR26 | Permit verified hiring members to draft and publish reviewed school vacancies. |
+| FR27 | Show public jobs, vacancy details and school Careers sections accurately. |
+| FR28 | Submit consented application snapshots with deadline, file and duplicate checks. |
+| FR29 | Give scoped hiring staff recorded applicant review and status transitions. |
+| FR30 | Let teachers track their applications and withdraw with useful status updates. |
+| FR31 | Distinguish reported and confirmed hires; exclude student commission billing. |
+| FR32 | Protect private applicant data and files, and handle abuse and role removal. |
+
+School agreements, commission basis/rate, proof standards, staffing, recruitment moderation, actual processing arrangements and release priority remain decisions. Do not collect real personal data, bill schools or report a confirmed outcome merely because this specification exists. The new journeys are not implemented in the current static prototype.
 
 ## Quality dependencies and completion
 

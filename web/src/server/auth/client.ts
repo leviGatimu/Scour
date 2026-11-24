@@ -1,12 +1,12 @@
 import 'server-only';
 import { cookies } from 'next/headers';
 import { createServerClient } from '@supabase/ssr';
-import { serverEnv } from '../env';
+import { serverEnv, supabasePublicKey } from '../env';
 import type { Database } from '../db/database.types';
 export async function sessionDb() {
   const store = await cookies();
   const env = serverEnv();
-  return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, {
+  return createServerClient<Database>(env.NEXT_PUBLIC_SUPABASE_URL, supabasePublicKey(env), {
     cookieOptions: { httpOnly: true, sameSite: 'lax', secure: env.SCOUR_ENVIRONMENT === 'production' },
     cookies: {
       getAll: () => store.getAll(),

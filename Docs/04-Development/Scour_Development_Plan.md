@@ -1,5 +1,54 @@
 # Scour Development Plan
 
+SDLC Phase 4 Development | Version 0.2 | 13 October 2026
+
+## 0. Full-development continuation (13 October 2026)
+
+Prompt v2.0 adds FR17–FR32 (referrals, commission administration, teacher recruitment) and the founder's hosted Supabase project. Working root is now `C:\Users\user\Downloads\scour` (founder correction; supersedes §1's OneDrive root). Sections 1–8 below are the 7 October record and remain valid for discovery.
+
+### Audit
+
+| Item | Finding | Consequence |
+| --- | --- | --- |
+| App | `web/` Next 16.4/React 19.3/Supabase app: guest discovery, matching, compare, assistant boundary (no provider), auth, claims, scoped memberships, proposals, atomic publication, corrections, CSV import staging. 9 migrations. | Extend it; no rewrite. Discovery phases 1–8 are a regression baseline, not new work. |
+| Baseline (13 Oct) | `typecheck`, `lint` clean; 128 unit and 49 database tests passed against the local synthetic Supabase stack. | Every new milestone must keep these green. |
+| Git | Repo pushed to GitHub `main` on founder request; work continues on `codex/full-development`, uncommitted until asked. | No commits/pushes without request. |
+| Local Supabase | Docker Desktop started; existing synthetic stack (db, auth, rest, kong) restarted with its data. Storage container not running. | Start Storage for private CV files; never reset the stack without need. |
+| Hosted Supabase `cotgsnuyedfzaieocpxi` | Auth reachable; email sign-up enabled, confirmations required. No Scour tables exposed; no buckets visible to the public key. No database password or management token available. | Hosted migration is **blocked**: prepare migrations and a report; do not claim hosted integration. No fixtures or test users there. |
+| Membership model | One row per user/institution with no permission types. | Add separate admissions, hiring and billing permissions; existing members keep profile editing only. |
+| Magic MCP | Connection timed out again. | Build components by hand on existing primitives (recorded per operating instructions). |
+
+### Module architecture decisions
+
+| ID | Decision | Alternatives | Reason |
+| --- | --- | --- | --- |
+| D10 | Permissions: `school_memberships.permissions` ⊆ {profile, admissions, hiring, billing}, granted only by an MFA reviewer; platform roles (referral_reviewer, finance, vacancy_moderator) in a private staff table provisioned out of band, each requiring aal2. | One school-admin flag; JWT metadata roles. | FR24/FR29/FR32 require separate scopes; metadata is user-editable. |
+| D11 | Intake = an existing `offering_periods` row. Agreement scope rows name exact offering + period. | Free-text intake labels. | Keeps "exact school, offering and intake" (FR17) data-backed and joinable. |
+| D12 | Three referral state histories: attribution, enrolment review, billing, each with an append-only event table. | One status column. | Design doc: a single field cannot separate a disputed referral from an unpaid invoice. |
+| D13 | Commission calculation happens only in a SQL function inside the approval transaction, using exact integer minor units, basis points and a named rounding rule. | TS domain function. | One implementation; snapshot and uniqueness enforced in the same transaction as approval. |
+| D14 | Payment receipts need a second finance user's verification before allocation; allocations and credits never delete history. | Single "mark paid". | FR23: paid needs verified evidence; "Mark paid" is not proof. |
+| D15 | Pass code: random code shown at creation, only its SHA-256 hash stored; recovery rotates the code through verified family access. Scanning requires the school's admissions scope. | Plain stored code; public lookup. | Design doc names a hash; a code is not a bearer credential. |
+| D16 | Delivery = an admissions-scoped dashboard record. External notifications go to a deduplicated outbox held as `delivery_disabled` until a provider is approved. | Pretend email sent. | Honest delivery state (FR20); no real outbound messages authorised. |
+| D17 | CVs in a private Storage bucket under the owner's folder. A replaceable scanner boundary; the local test adapter is synthetic-only. Reviewer access = DB authorisation RPC (audited) under the user's session, then a 60-second signed URL. | Public bucket; client-direct reads. | FR28/FR32 quarantine, short-lived links and actor-checked access. |
+| D18 | Applications snapshot profile, qualifications, CV document ID, answers and vacancy version; documents are immutable. One application per teacher/vacancy, with no reapplication after withdrawal (explicit policy). | Mutable references. | FR28 snapshot; uniqueness is transactional. |
+
+### Milestones (continuation)
+
+| M | Content | Completion criteria | Tests |
+| --- | --- | --- | --- |
+| M12 | Permissions and staff roles migration; grant/revoke functions; account hub. | Self-grant impossible; revoked loses access. | DB: T-FR24/T-FR29 role parts. |
+| M13 | Referrals (FR17–FR21, FR24): agreements, learners, consented creation, pass code, school queue, acknowledgment/dispute, progress, enrolment report, family statement, review, deadline sweep, outbox. | Synthetic introduction → reviewed enrolment persists; adversarial reads fail. | DB + API + Playwright T-FR17–21, T-FR24. |
+| M14 | Commission (FR22–FR23): entitlement, calculation, invoices, receipts, verification, allocations, credits, disputes, billing views. | Concurrency/duplicate/partial/refund cases pass at the DB boundary; UI balances match the ledger. | T-FR22, T-FR23. |
+| M15 | Recruitment (FR25–FR32): profile, qualifications, CV upload/scan, vacancies + moderation, public jobs/Careers, applications/snapshots, review, withdrawal, cancellation, hire statements. | Teacher applies to a persisted vacancy; cross-school/anonymous CV access fails. | T-FR25–T-FR32. |
+| M16 | Hosted Supabase report, security review, acceptance evidence, readiness checklist, handoff. | Evidence recorded per test ID with honest status. | Full matrix. |
+
+### Contradictions recorded (13 October)
+
+- §7 below says commission/referral billing is out of scope. This is superseded by the 13 October founder request; real collection and commercial terms remain gated.
+- The prompt asks for hosted values in `.env.local`. That file drives the verified local synthetic stack, so pointing it at an uninspected, unmigrated hosted project would break every local check. Hosted values go in the git-ignored `web/.env.hosted.local`, documented in the hosted report.
+
+---
+
 SDLC Phase 4 Development | Version 0.1 | 7 October 2026
 
 Owner: Scour founder. Engineering owner: Claude Code session working under `Scour_Claude_Development_Prompt.md`.

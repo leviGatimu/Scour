@@ -4,7 +4,7 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   const client = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    (process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)!,
     {
       cookieOptions: {
         httpOnly: true,
@@ -28,4 +28,23 @@ export async function proxy(request: NextRequest) {
   response.headers.set('Cache-Control', 'private, no-store');
   return response;
 }
-export const config = { matcher: ['/workspace/:path*', '/review/:path*', '/sign-in', '/api/v1/auth'] };
+// Every page or API that reads a session refreshes it here, so expired access tokens renew before use.
+export const config = {
+  matcher: [
+    '/workspace/:path*',
+    '/review/:path*',
+    '/imports/:path*',
+    '/security',
+    '/sign-in',
+    '/sign-up',
+    '/reset-password',
+    '/account/:path*',
+    '/referrals/:path*',
+    '/schools/:slug/introduce',
+    '/jobs/:id/apply',
+    '/teacher/:path*',
+    '/school/:path*',
+    '/admin/:path*',
+    '/api/v1/:path*',
+  ],
+};

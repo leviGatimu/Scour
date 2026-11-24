@@ -17,14 +17,13 @@ function codeFor(secret: string) {
   return ((digest.readUInt32BE(offset) & 0x7fffffff) % 1000000).toString().padStart(6, '0');
 }
 async function createAccount(page: Page) {
-  await page.goto('/sign-in');
-  await page.getByRole('button', { name: 'Create a demonstration account' }).click();
+  await page.goto('/sign-up?next=/workspace');
   await page
     .getByLabel('Email', { exact: true })
     .fill('scour-test-' + randomBytes(10).toString('hex') + '@example.invalid');
   await page.getByLabel('Password', { exact: true }).fill(randomBytes(24).toString('hex'));
   await page.getByRole('button', { name: 'Create account', exact: true }).click();
-  await expect(page).toHaveURL(/\/workspace$/);
+  await page.waitForURL((u) => u.pathname === '/workspace');
   const result = await page.request.get('/api/v1/auth');
   expect(result.ok()).toBe(true);
   const data = await result.json();
@@ -206,12 +205,13 @@ test('T-FR10/11: managed accounts, MFA, authority, private draft and independent
       (await db.query('select programme_name from public.offerings where id=$1', [fixture.offering])).rows[0]
         .programme_name,
     ).toBe(fixture.original);
-    const unsafe = '<img src=x onerror="window.__scourXss=1">';
+    // Unique per run: corrections are retained, so an earlier run's identical report would also match.
+    const unsafe = `<img src=x data-run="${randomBytes(4).toString('hex')}" onerror="window.__scourXss=1">`;
     const correction = await member.request.post('/api/v1/corrections', {
       headers: { Origin: 'http://127.0.0.1:3102' },
       data: {
         offeringId: fixture.offering,
-        factReference: 'programme',
+        fact: 'programme',
         description: unsafe,
         sourceNote: 'Synthetic stored-XSS regression',
       },

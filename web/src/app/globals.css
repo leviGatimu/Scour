@@ -28,6 +28,33 @@
 
   --radius-card: 16px;
   --radius-control: 12px;
+
+  --animate-pop: pop 160ms ease-out;
+  --animate-rise: rise 200ms ease-out;
+  --animate-slide-in: slide-in 200ms ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
 }
 
 @layer base {
@@ -73,6 +100,11 @@
   textarea:focus {
     border-color: var(--color-teal);
   }
+  /* A single-column grid must never be widened by its content (tables, long words); wide content scrolls
+     inside its own region instead. Zero specificity, so any grid-cols-* utility still wins. */
+  :where(.grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @layer components {
@@ -86,6 +118,23 @@
     .container-page {
       padding-inline: 40px;
     }
+  }
+  /* Private workspaces use the width; reading columns inside them set their own measure. */
+  .container-app {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    .container-app {
+      padding-inline: 32px;
+    }
+  }
+  .skeleton {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #ecf1ea 25%, #f5f8f2 50%, #ecf1ea 75%) 0 0 / 200% 100%;
+    animation: shimmer 1.4s linear infinite;
   }
 }
 

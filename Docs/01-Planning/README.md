@@ -1,8 +1,12 @@
 # Phase 01: Planning
 
-Nine separate planning documents. Validation and data arrangements remain open.
+Ten separate planning documents, including the revenue and recruitment addition. Validation and data arrangements remain open.
 
 ## Documents
+
+- [Revenue and Teacher Recruitment Plan](Word/Scour_Revenue_and_Recruitment_Plan.docx) — [editable source](Editable-Text/Scour_Revenue_and_Recruitment_Plan.md)
+
+The 13 October addition defines registered referrals and teacher recruitment alongside the original school-choice baseline. Read it with the PRD and existing requirements; module release priority and commercial terms remain open. The current prototype does not implement these journeys.
 
 - [Decision and Action Register](Word/Scour_Decision_and_Action_Register.docx) — [editable source](Editable-Text/Scour_Decision_and_Action_Register.md)
 - [Feasibility Assessment](Word/Scour_Feasibility_Assessment.docx) — [editable source](Editable-Text/Scour_Feasibility_Assessment.md)

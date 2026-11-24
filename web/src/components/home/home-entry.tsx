@@ -13,16 +13,17 @@ export interface AreaOption {
   label: string;
 }
 
-export function HomeEntry({ areas }: { areas: AreaOption[] }) {
+/** `dark` sets the surrounding text and secondary controls for the deep-teal home hero. */
+export function HomeEntry({ areas, dark = false }: { areas: AreaOption[]; dark?: boolean }) {
   const router = useRouter();
   const [text, setText] = useState('');
   const [error, setError] = useState('');
   const errorId = useId();
 
   return (
-    <div className="mx-auto mt-8 max-w-[790px]">
+    <div className="mt-8 max-w-[680px]">
       <form
-        className="flex flex-col gap-2 rounded-[18px] border border-line bg-field p-2 shadow-[0_8px_24px_#123d3514] sm:flex-row sm:items-center"
+        className="flex flex-col gap-2 rounded-[20px] border border-line bg-field p-2 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.55)] sm:flex-row sm:items-center"
         onSubmit={(e) => {
           e.preventDefault();
           const value = text.trim();
@@ -50,18 +51,22 @@ export function HomeEntry({ areas }: { areas: AreaOption[] }) {
             placeholder="e.g. a day secondary school in Kigali under 250,000 RWF per term"
             aria-describedby={error ? errorId : undefined}
             aria-invalid={error ? true : undefined}
-            className="min-h-12 w-full border-0 bg-transparent text-[15px] outline-none focus:border-0"
+            className="min-h-14 w-full border-0 bg-transparent text-[16px] outline-none focus:border-0"
           />
         </div>
         <button
           type="submit"
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] bg-coral px-6 font-extrabold text-on-coral hover:bg-coral-hover"
+          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-[14px] bg-coral px-7 text-[15px] font-extrabold text-on-coral hover:bg-coral-hover"
         >
           Search <Icon name="arrow" />
         </button>
       </form>
       {error && (
-        <p id={errorId} role="alert" className="mt-2 text-left text-sm text-stop-ink">
+        <p
+          id={errorId}
+          role="alert"
+          className={`mt-2 text-left text-sm font-bold ${dark ? 'text-[#ffd3c9]' : 'text-stop-ink'}`}
+        >
           {error}
         </p>
       )}
@@ -70,22 +75,25 @@ export function HomeEntry({ areas }: { areas: AreaOption[] }) {
           Search needs JavaScript. You can still browse the catalogue using the Schools link.
         </p>
       </noscript>
-      <PresetNeeds areas={areas} />
+      <PresetNeeds areas={areas} dark={dark} />
     </div>
   );
 }
 
-function PresetNeeds({ areas }: { areas: AreaOption[] }) {
+function PresetNeeds({ areas, dark }: { areas: AreaOption[]; dark: boolean }) {
   const router = useRouter();
   const [level, setLevel] = useState<EducationLevel>('secondary');
-  const [area, setArea] = useState(areas[0]?.id ?? 'anywhere');
+  const [area, setArea] = useState(
+    // Kigali first: it has the most published schools, and the home page examples come from there.
+    (areas.find((a) => a.id === 'kigali') ?? areas[0])?.id ?? 'anywhere',
+  );
   const [budget, setBudget] = useState('250000');
   const period = level === 'university' ? 'per_year' : 'per_term';
 
   return (
     <form
       aria-label="Start with a few choices"
-      className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_1fr_auto]"
+      className={`mt-3 grid grid-cols-1 gap-2 rounded-[18px] p-2 sm:grid-cols-3 ${dark ? 'bg-white/[0.07] ring-1 ring-white/15' : 'bg-white/55'}`}
       onSubmit={(e) => {
         e.preventDefault();
         setHandoff({
@@ -143,9 +151,9 @@ function PresetNeeds({ areas }: { areas: AreaOption[] }) {
       </PresetSelect>
       <button
         type="submit"
-        className="inline-flex min-h-[60px] items-center justify-center gap-2 rounded-[12px] border border-line bg-field px-4 text-[13px] font-extrabold hover:bg-soft"
+        className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-[12px] px-4 sm:col-span-3 text-[13px] font-extrabold ${dark ? 'bg-cream text-teal-deep hover:bg-white' : 'bg-teal text-white hover:bg-teal-dark'}`}
       >
-        Use these needs <Icon name="arrow" />
+        Search with these choices <Icon name="arrow" />
       </button>
     </form>
   );

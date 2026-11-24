@@ -11,7 +11,7 @@ export function Corrections({ initial }: { initial: Report[] }) {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   return (
-    <div className="grid gap-4 py-8">
+    <div className="grid gap-4">
       {error && (
         <Notice tone="error" role="alert">
           {error}

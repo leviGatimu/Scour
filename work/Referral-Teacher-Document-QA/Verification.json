@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-13",
+  "renderer": "isolated native Microsoft Word PDF export and bundled PDFium",
+  "canonical_renderer": "unavailable: soffice.exe missing",
+  "requirements": "FR17-FR32 with one mapped planned test each",
+  "indices": "local file links exist",
+  "application_tests": "not run: documentation-only changes; new module tests remain Pending",
+  "documents": [
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Product_Requirements_Document.docx",
+      "pages": 9,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Production_Requirements.docx",
+      "pages": 4,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Acceptance_and_Traceability.docx",
+      "pages": 4,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\01-Planning\\Word\\Scour_Revenue_and_Recruitment_Plan.docx",
+      "pages": 3,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\02-Analysis\\Word\\Scour_Referral_and_Teacher_Requirements.docx",
+      "pages": 6,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "word": "C:\\Users\\user\\OneDrive\\Documents\\ChatGPT\\Scout\\Docs\\03-Design\\Technical-Background\\Word\\Scour_Referral_and_Teacher_System_Design.docx",
+      "pages": 4,
+      "source_word_parity": "passed",
+      "package_integrity": "passed",
+      "downloads_samefile": "passed",
+      "visual_review": "passed: every final page inspected; no clipping, overlaps or missing text; repeated table headers checked",
+      "pages_reviewed": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "use_case_ids": "UC10-UC12, no collision with existing UC01-UC09",
+  "total_final_pages_reviewed": 30
+}

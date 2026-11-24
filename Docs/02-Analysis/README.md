@@ -1,8 +1,12 @@
 # Phase 02: Analysis
 
-Nine product and production analysis documents, including the dedicated PRD. Evidence and requirements review remain open.
+Ten product and production analysis documents, including the PRD and FR17 to FR32 module specification. Evidence and requirements review remain open.
 
 ## Documents
+
+- [Referral and Teacher Requirements](Word/Scour_Referral_and_Teacher_Requirements.docx) — [editable source](Editable-Text/Scour_Referral_and_Teacher_Requirements.md)
+
+The 13 October addition defines registered referrals and teacher recruitment alongside the original school-choice baseline. Read it with the PRD and existing requirements; module release priority and commercial terms remain open. The current prototype does not implement these journeys.
 
 - [Product Requirements Document](Word/Scour_Product_Requirements_Document.docx) — [editable source](Editable-Text/Scour_Product_Requirements_Document.md)
 

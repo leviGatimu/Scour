@@ -1,6 +1,6 @@
 # Scour Product Requirements Document
 
-SDLC Phase 2 Analysis | Version 0.1 | 6 October 2026
+SDLC Phase 2 Analysis | Version 0.2 | 13 October 2026
 
 Product owner: Scour founder. Written for the founder, designers, developers, reviewers and future delivery team.
 
@@ -8,11 +8,11 @@ Product owner: Scour founder. Written for the founder, designers, developers, re
 
 Scour is a free school-choice application for Rwanda. It helps people find the right school for their needs, rather than only find school names. A person describes their budget, area, education level and other needs. Scour clarifies the request, checks reviewed school facts and explains useful options, including what still needs confirmation. The person can inspect dedicated school pages, compare options and prepare to contact or visit a school.
 
-This PRD brings the agreed product direction, production requirements and current design into one product brief. It is a working product baseline; open decisions and release conditions are listed below. It does not certify funding, national coverage, live AI, government access or production readiness. Development remains on hold until the founder requests it.
+This PRD brings the agreed product direction, production requirements and current design into one product brief. It is a working product baseline; open decisions and release conditions are listed below. It does not certify funding, national coverage, live AI, government access or production readiness. The founder authorised preparation for local development on 7 October 2026. This revision records referral tracking and teacher recruitment as product additions; it does not establish implementation, launch approval or settled commercial terms.
 
 ### Relationship to other documents
 
-The charter explains the purpose and ownership. This PRD defines the product problem, outcomes, scope, journeys and priorities. Scour Production Requirements supplies detailed FR01–FR16 and N01–N08 requirements; AI and Matching Rules supplies BR01–BR10. Acceptance and Traceability links them to tests. Phase 3 defines screens, interactions, architecture and API drafts. This PRD adds a product-level baseline without replacing those contracts. Resolve contradictions explicitly and update affected documents together.
+The charter explains the purpose and ownership. This PRD defines the product problem, outcomes, scope, journeys and priorities. Scour Production Requirements supplies detailed FR01–FR16 and N01–N08 requirements; AI and Matching Rules supplies BR01–BR10. Acceptance and Traceability links them to tests. Phase 3 defines screens, interactions, architecture and API drafts. This PRD adds a product-level baseline without replacing those contracts. Resolve contradictions explicitly and update affected documents together. The 13 October additions are detailed in Scour Referral and Teacher Requirements, which adds FR17 to FR32 and planned tests. Scour Revenue and Teacher Recruitment Plan extends planning; Scour Referral and Teacher System Design extends screen, data and API design. The original discovery contracts remain applicable.
 
 ## Problem and intended value
 
@@ -37,6 +37,10 @@ These are intended strengths, not a claim that competitors lack them or that Sco
 Parents and guardians choosing for a child, students choosing a school or programme, and families moving or considering a transfer. Counsellors and sponsors may assist them. A useful search must work on a phone and without requiring a learner name or uploaded report card.
 
 The central job is: “Help me find realistic options that fit my needs, understand the differences and know what to ask before I decide.” Budget, area, language, mode, programme and published entry requirements matter differently by education stage; do not force all users into a secondary-school form.
+
+### Teachers and hiring users
+
+Teachers need to find legitimate school vacancies, review requirements, create a private teacher profile, apply and track progress. Verified school hiring staff need to publish vacancies and review only their authorised applicants. A teacher account does not prove qualifications or grant school authority.
 
 ### School and operational users
 
@@ -89,13 +93,35 @@ Must means required before releasing the affected production journey. Should may
 | Must | Accurate coverage, helpful failure recovery and neutral ordering unaffected by school payment. | FR14–FR16 |
 | Must | Permission, privacy, accessible phone use, performance, recovery, data integrity, cost limits and environment separation. | N01–N08 |
 | Should | Temporary guest shortlist, practical visit checklist and helpful guides; validate storage and content responsibilities. | Design proposals supporting the core journey |
-| Later | Native clients, cross-device accounts/saved searches, alerts, richer transport information and optional institutional tools. | Separate approval and requirements needed |
+| Module release pending | Registered school introductions, evidence-based enrolment review and school commission billing. | FR17 to FR24; Must for this module |
+| Module release pending | Teacher accounts, school vacancies, private applications and hiring progress. | FR25 to FR32; Must for this module |
+| Later | Native clients, cross-device accounts/saved searches, alerts, richer transport information and further institutional tools. | Separate approval and requirements needed |
 
 The current prototype demonstrates some Should features; that does not automatically promote them to production Must. A temporary guest shortlist differs from permanent saved searches. The smallest development milestone may omit operator screens while being built, but public release must meet the applicable Must requirements.
 
 ### Outside the first release
 
 Fee collection, school ERP, automatic application/admission decisions, public ratings, unverified quality scores, learner report-card uploads and guessed grade equivalencies. Do not promise full offline search or guaranteed admission. Sponsorship or future paid institution tools cannot purchase match rank, a verified badge or free-core restrictions.
+
+## Referral tracking and teacher recruitment
+
+### Registered introductions and income
+
+Scour needs a sustainable income while families continue to search freely. A school-page view cannot establish that a student enrolled because of Scour. Register an introduction only when a family chooses a supported contact or visit action, verifies the permitted adult contact and consents to sharing with the named school. Save the learner, school/offering, intake, origin, introduction date and relevant partner terms. The school acknowledges a new prospect or disputes a pre-existing application.
+
+Track the visit/application separately from enrolment. The school supplies agreed enrolment evidence; the family confirms or disputes the outcome. Scour reviews the statements, evidence and qualifying conditions. Only an eligible reviewed enrolment creates a commission under active school terms; invoicing and payment reconciliation are separate. School silence, a click, a visit or an offer never becomes a paid outcome automatically. Offline enrolments without a registered introduction may remain unknown. No government student database is required for this flow.
+
+The school pays, not the family. Rates, fixed versus percentage basis, attribution windows, refunds, evidence standards and payment terms remain undecided. A percentage option needs a defined collected tuition period, exclusions and cap; recurring future fees are not assumed. Subscription tools and sponsor services remain alternative income hypotheses. School payments cannot affect recommendations. School-origin applications using Scour software are not automatically recruitment referrals.
+
+### Teacher vacancies and applications
+
+Schools with verified hiring authority create reviewed vacancies with subject, education level, location, contract, requirements and deadline. Teachers browse public jobs and the school Careers section, create a teacher account, complete a private profile, select a CV and review information sharing before applying. School hiring staff review their applicants and publish useful progress such as received, shortlist, interview, offer and rejection. Teachers can track and withdraw applications. School-reported hiring and teacher-confirmed employment are distinct.
+
+Private applications are separate from school discovery and student referrals. Qualifications remain self-reported unless checked. Job browsing and applications remain free for teachers; no hiring commission, public CV directory, payroll or automated hiring is approved. FR25 to FR32 define the minimum recruitment module. The original prototype has not been updated to implement either new journey.
+
+### Delivery and success conditions
+
+Both additions are accepted for documentation and product design. The founder still needs to assign them to a delivery milestone; neither is silently made mandatory for the first school-choice pilot. FR17 to FR32 and N01 to N08 are Must before releasing the respective modules. Measure introductions, verified enrolments, disputes, invoices and collected revenue separately. For recruitment, measure legitimate vacancies, submission completion, school response and confirmed outcomes. New delivery estimates and operating costs require review; the existing budget is not automatically sufficient.
 
 ## Core product journeys
 
@@ -163,6 +189,9 @@ The largest dependencies are permitted current data, complete cost periods, revi
 | Claims and review capacity | Founder | Agree independent verification, evidence policy, ownership and workload. |
 | Providers and processing | Founder and adviser | Choose replaceable providers after technical evaluation and actual data-flow/configuration review. |
 | Pilot success and schedule | Founder | Agree sample, thresholds, capacity, spending ceiling and release conditions. |
+| Referral and teacher release priority | Founder | Select milestones and review cost, staffing and tests; no new release date is promised. |
+| Referral agreements and evidence | Founder and adviser | Agree participating schools, lawful processing, attribution, fee basis, disputes, refunds and payment terms. |
+| Hiring authority and private files | Founder and reviewers | Agree vacancy moderation, credential labels, access, retention and application communication. |
 
 These are accountable roles, not confirmed hires. No current provider prices or purchase recommendation is made here. The existing investment document remains the funding planning reference; actual secured funds, quotes and delivery capacity are unconfirmed.
 
@@ -170,7 +199,7 @@ These are accountable roles, not confirmed hires. No current provider prices or 
 
 ### Proposed development sequence
 
-Start with an isolated synthetic-data implementation: published catalogue → structured search → detail → comparison. Then connect real AI extraction/clarification to those same validated rules. Add verified membership, draft/review/publication and correction/import operations. Validate permitted real records, phones/languages, performance, costs and recovery before the controlled public pilot. This is a sequencing proposal, not permission to release an incomplete Must journey or to start development now.
+Start with an isolated synthetic-data implementation: published catalogue → structured search → detail → comparison. Then connect real AI extraction/clarification to those same validated rules. Add verified membership, draft/review/publication and correction/import operations. Validate permitted real records, phones/languages, performance, costs and recovery before the controlled public pilot. This is a sequencing proposal. The 7 October development prompt authorises local implementation of the discovery baseline; new-module milestones remain to be selected. No incomplete Must journey is approved for public release.
 
 The board demo can use the 50 labeled fictional profiles and representative requests. A controlled real-data pilot is a different environment with permitted records and real users. Wider public release follows evidence and operational readiness. Government access need not block synthetic implementation, but synthetic results cannot pass real-data launch gates.
 
@@ -205,4 +234,9 @@ Version this PRD when goals, scope, priorities or product contracts change. Reco
 - Phase 2 Production Requirements, AI and Matching Rules, Data Requirements, Integration and Data Acquisition, Security and Quality Requirements, User Journeys and Use Cases, and Acceptance and Traceability.
 - Phase 3 Application Design Blueprint version 0.3 and Design Research and Direction version 0.3; architecture/API drafts version 0.2; current design system and Skoo library.
 
-The current phase indexes provide Word and editable-source links. The prototype is served from Docs/03-Design/Prototype at http://127.0.0.1:8766/ when the local server is running. Development remains on hold.
+The current phase indexes provide Word and editable-source links. The prototype is served from Docs/03-Design/Prototype at http://127.0.0.1:8766/ when the local server is running. Local development preparation was authorised on 7 October. Referral and recruitment documentation is complete for review; implementation and production operation are not claimed.
+
+
+## Revision history
+
+Version 0.2 on 13 October 2026 adds the referral attribution and enrolment verification approach, school-paid commission boundaries, teacher vacancies and private applications, FR17 to FR32 references, and new release decisions. Original matching and free guest discovery requirements are preserved.

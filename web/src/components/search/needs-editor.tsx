@@ -36,8 +36,8 @@ export function NeedsEditor({
 }) {
   const isMissing = (f: ClarificationField) => missing.includes(f);
   return (
-    <div className="grid gap-4">
-      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 md:grid-cols-2">
+    <div className="@container grid gap-4">
+      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 @xl:grid-cols-2">
         <legend className="px-1 font-heading text-base font-black">Where your next chapter starts</legend>
         <Field label="Education level" missing={isMissing('level')} error={fieldErrors.level}>
           {(id, describedBy) => (
@@ -97,7 +97,7 @@ export function NeedsEditor({
         </Field>
       </fieldset>
 
-      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 md:grid-cols-2">
+      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 @xl:grid-cols-2">
         <legend className="px-1 font-heading text-base font-black">Budget and everyday life</legend>
         <BudgetField
           // Local draft fields reset only on external replacement, never while the visitor is typing.
@@ -136,7 +136,7 @@ export function NeedsEditor({
         </div>
       </fieldset>
 
-      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 md:grid-cols-2">
+      <fieldset className="grid gap-4 rounded-[16px] border border-line bg-field p-4 @xl:grid-cols-2">
         <legend className="px-1 font-heading text-base font-black">What else matters</legend>
         <div>
           <p className="text-sm font-bold" id="types-label">

@@ -30,10 +30,11 @@ try {
   test = new pg.Client({ connectionString: url.href });
   await test.connect();
   await test.query(
-    'create schema auth;create table auth.users(id uuid primary key);grant usage on schema auth to anon,authenticated;',
+    'create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,aud text,role text);grant usage on schema auth to anon,authenticated;create schema if not exists extensions;create extension if not exists pgcrypto schema extensions;',
   );
   for (const a of auth) await test.query(a.definition);
-  // Auth service ownership is outside application migrations. Only FK target and actual cluster helpers are supplied here.
+  // Auth service ownership is outside application migrations. Only FK target columns, pgcrypto in the Supabase
+  // `extensions` schema and actual cluster helpers are supplied here. Storage is absent, so the bucket step is skipped.
   const files = (await fs.readdir('supabase/migrations')).filter((f) => /^\d+_.*\.sql$/.test(f)).sort();
   for (const file of files) {
     await test.query('begin');
@@ -46,6 +47,7 @@ try {
     }
   }
   await test.query(await fs.readFile('supabase/seed/synthetic.sql', 'utf8'));
+  await test.query(await fs.readFile('supabase/seed/synthetic-modules.sql', 'utf8'));
   const counts = (
     await test.query(
       "select (select count(*) from public.institutions) institutions,(select count(*) from public.offerings where status='published') offerings",

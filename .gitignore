@@ -13,3 +13,11 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+
+# Video production material (renders, .blend packages, ASR dependencies): too large for the repo
+outputs/Blender/
+work/Scour-Voiceover/
+work/Scour-Blender/
+work/Scour-Motion-v2/
+work/Scour-VFX/
+SPEPL401_PBL_Final_Assessment.pdf

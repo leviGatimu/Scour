@@ -156,7 +156,7 @@ const Groups = forwardRef<HTMLHeadingElement, { response: ResultsResponse; onEdi
         {groups.confirmed.length > 0 && (
           <div className="mt-6">
             <h3 className="sr-only">Confirmed for the needs we checked</h3>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
               {groups.confirmed.map((r) => (
                 <OfferingCard key={r.offeringId} data={r} />
               ))}
@@ -172,7 +172,7 @@ const Groups = forwardRef<HTMLHeadingElement, { response: ResultsResponse; onEdi
               known conflict with your essentials, but at least one needed fact is unknown, out of date or
               disputed. They are not confirmed matches.
             </p>
-            <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-5 grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
               {groups.needsConfirmation.map((r) => (
                 <OfferingCard key={r.offeringId} data={r} />
               ))}
