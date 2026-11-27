@@ -50,6 +50,10 @@ Create a fictional account through /sign-in. A claim grants no authority. A sepa
 
 Reviewer assignments are provisioned by a trusted database administrator, not browser metadata or a self-service endpoint. See docs/OPERATIONS.md for the controlled local provisioning command and release requirements. Never use real identity/learner documents or production accounts in this demonstration.
 
+## API documentation
+
+With the dev server running, open http://127.0.0.1:3102/api-docs for Swagger UI. The OpenAPI 3.1 sources live in public/openapi: user.yaml (guests, families, teachers and school members) and admin.yaml (Scour staff), chosen with the selector at the top of the page. Update the matching file whenever a route handler or its zod schema changes; `npm test` fails if a user-side route is undocumented. See docs/API_DOCS.md for the conventions and the live-testing walkthrough.
+
 ## Change the application
 
 - src/app: pages and versioned route handlers.
