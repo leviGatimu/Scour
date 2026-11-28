@@ -1,0 +1,2184 @@
+openapi: 3.1.0
+info:
+  title: Scour API — user side
+  version: 0.1.0
+  description: |
+    The HTTP API behind the Scour school-choice web app, covering everything a **guest, family, teacher or
+    school member** can call. Staff-only endpoints (catalogue review, vacancy moderation, commission,
+    agreements, membership administration, referral review and erasure) are intentionally left out.
+
+    ## Authentication
+    Scour uses the Supabase session cookie (`sb-<project>-auth-token`) set by `POST /api/v1/auth`
+    (`action: sign_in`). There is no bearer token: sign in through the app (or the `/auth` call below) in the
+    same browser and Swagger UI's "Try it out" sends the cookie automatically. Permissions never come from
+    the client; every action is re-checked in the database against the caller's live memberships.
+
+    ## Same-origin rule
+    Endpoints that change data reject requests whose `Origin` is not the Scour app
+    (`403 origin_denied`). Calls from this page work because it is served by the app itself.
+
+    ## Request bodies
+    JSON bodies must be sent as `application/json` (`415` otherwise) and are capped at 16 KiB (`413`).
+    Unknown fields are rejected. Validation failures return `422 validation_failed` with `fieldErrors`.
+
+    ## Rate limits
+    Every endpoint consumes a per-minute budget (per user when signed in, shared for guests). When it is
+    used up the response is `429 request_limit` with `retryable: true`.
+
+    ## Errors
+    All failures share one shape (`ErrorResponse`). `message` is safe to show to the person; internal
+    database errors are replaced by a generic message. Missing and forbidden records often share one
+    response so that a record's existence never leaks.
+
+    ## Optimistic versions
+    Records that can be edited carry a `version`. Actions send `expectedVersion`; if the record changed in
+    the meantime the response is `409 stale_or_closed` and the client should refresh.
+
+    All data in non-production environments is synthetic.
+servers:
+  - url: /
+    description: This Scour instance
+  - url: http://127.0.0.1:3102
+    description: Local development server
+tags:
+  - name: System
+    description: Liveness.
+  - name: Account
+    description: Sign-in, registration, password recovery, two-factor setup and header session hints.
+  - name: School discovery
+    description: Public search, comparison and published school facts. No account needed.
+  - name: Family referrals
+    description: A signed-in family's learners and introductions (referrals) to schools.
+  - name: Jobs
+    description: Public teaching vacancies.
+  - name: Teacher
+    description: A signed-in teacher's profile, qualifications, CV documents and applications.
+  - name: School workspace
+    description: >-
+      Actions for approved school members. Each needs the matching membership permission
+      (`profile`, `admissions`, `hiring` or `billing`), checked in the database.
+
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      description: Liveness plus an uncached catalogue read. Reports state only, never configuration values.
+      operationId: getHealth
+      responses:
+        '200':
+          description: The app and catalogue are reachable.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, environment, catalogue, ms]
+                properties:
+                  status: { type: string, const: ok }
+                  environment: { $ref: '#/components/schemas/Environment' }
+                  catalogue: { type: string, const: reachable }
+                  ms: { type: integer, description: Time taken in milliseconds. }
+        '503':
+          description: The catalogue is unreachable.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, const: degraded }
+                  catalogue: { type: string, const: unreachable }
+
+  # ---------------------------------------------------------------- Account
+  /api/v1/auth:
+    get:
+      tags: [Account]
+      summary: Current authentication state
+      description: Returns the signed-in user, their assurance level and enrolled two-factor factors.
+      operationId: getAuth
+      responses:
+        '200':
+          description: Signed-in state.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/SignedOut'
+                  - type: object
+                    required: [signedIn, userId, email, aal, factors]
+                    properties:
+                      signedIn: { type: boolean, const: true }
+                      userId: { type: string, format: uuid }
+                      email: { type: string, format: email }
+                      aal:
+                        type: string
+                        enum: [aal1, aal2]
+                        description: '`aal2` means the session passed two-factor verification.'
+                      factors:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            id: { type: string, format: uuid }
+                            status: { type: string, enum: [verified, unverified] }
+                            friendlyName: { type: [string, 'null'] }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    post:
+      tags: [Account]
+      summary: Perform an account action
+      description: |
+        One endpoint for every account action, selected by `action`:
+
+        | action | Needs session | Effect |
+        |---|---|---|
+        | `sign_in` | no | Sets the session cookie. |
+        | `sign_up` | no | Creates an account (only in the synthetic environment). Sends a confirmation email. |
+        | `sign_out` | yes | Clears the session. |
+        | `recover` | no | Emails a reset link. Same answer whether or not the address exists. |
+        | `resend_confirmation` | no | Re-sends the sign-up confirmation email. |
+        | `update_password` | yes (recovery session) | Sets a new password. |
+        | `mfa_enroll` | yes | Starts TOTP enrolment; returns a QR code and secret. |
+        | `mfa_verify` | yes | Verifies a 6-digit code, raising the session to `aal2`. |
+      operationId: postAuth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: sign_in
+                  type: object
+                  additionalProperties: false
+                  required: [action, email, password]
+                  properties:
+                    action: { const: sign_in }
+                    email: { $ref: '#/components/schemas/Email' }
+                    password: { $ref: '#/components/schemas/Password' }
+                - title: sign_up
+                  type: object
+                  additionalProperties: false
+                  required: [action, email, password]
+                  properties:
+                    action: { const: sign_up }
+                    email: { $ref: '#/components/schemas/Email' }
+                    password: { $ref: '#/components/schemas/Password' }
+                    next:
+                      type: string
+                      maxLength: 300
+                      description: In-app path to return to after confirming. Unsafe paths fall back to `/account`.
+                - title: sign_out
+                  type: object
+                  additionalProperties: false
+                  required: [action]
+                  properties:
+                    action: { const: sign_out }
+                - title: recover
+                  type: object
+                  additionalProperties: false
+                  required: [action, email]
+                  properties:
+                    action: { const: recover }
+                    email: { $ref: '#/components/schemas/Email' }
+                - title: resend_confirmation
+                  type: object
+                  additionalProperties: false
+                  required: [action, email]
+                  properties:
+                    action: { const: resend_confirmation }
+                    email: { $ref: '#/components/schemas/Email' }
+                - title: update_password
+                  type: object
+                  additionalProperties: false
+                  required: [action, password]
+                  properties:
+                    action: { const: update_password }
+                    password: { $ref: '#/components/schemas/Password' }
+                - title: mfa_enroll
+                  type: object
+                  additionalProperties: false
+                  required: [action]
+                  properties:
+                    action: { const: mfa_enroll }
+                - title: mfa_verify
+                  type: object
+                  additionalProperties: false
+                  required: [action, factorId, code]
+                  properties:
+                    action: { const: mfa_verify }
+                    factorId: { type: string, format: uuid }
+                    code: { type: string, pattern: '^\d{6}$', example: '123456' }
+              discriminator:
+                propertyName: action
+            examples:
+              signIn:
+                summary: Sign in
+                value: { action: sign_in, email: parent@example.invalid, password: correct-horse-battery }
+              recover:
+                summary: Request a password reset
+                value: { action: recover, email: parent@example.invalid }
+      responses:
+        '200':
+          description: |
+            Action completed. Most actions return `{status, requestId}`; `sign_up` adds
+            `confirmationRequired`, `recover`/`resend_confirmation` add `message`, and `mfa_enroll` returns
+            the enrolment details instead.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    required: [status, requestId]
+                    properties:
+                      status: { type: string, const: ok }
+                      requestId: { $ref: '#/components/schemas/RequestId' }
+                      confirmationRequired:
+                        type: boolean
+                        description: '`sign_up` only. True when the person must open the emailed link first.'
+                      message: { type: string }
+                  - title: mfa_enroll result
+                    type: object
+                    required: [factorId, qrCode, secret]
+                    properties:
+                      factorId: { type: string, format: uuid }
+                      qrCode: { type: string, description: SVG data URI to scan with an authenticator app. }
+                      secret: { type: string, description: The TOTP secret, for manual entry. }
+        '401':
+          description: '`sign_in_failed`, `recovery_expired` or `sign_in_required`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '403':
+          description: '`email_not_confirmed`, `registration_unavailable` or `origin_denied`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '415': { $ref: '#/components/responses/UnsupportedMedia' }
+        '422':
+          description: '`validation_failed`, `registration_failed`, `password_update_failed` or `mfa_failed`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /api/v1/session:
+    get:
+      tags: [Account]
+      summary: Header navigation hints
+      description: |
+        Lightweight answer used by the site header. Guests without a session cookie get an immediate
+        `{signedIn: false}`. The response names destinations only; every page and action re-checks authority.
+      operationId: getSession
+      responses:
+        '200':
+          description: Session hints.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/SignedOut'
+                  - type: object
+                    required: [signedIn, email, schools, staff]
+                    properties:
+                      signedIn: { type: boolean, const: true }
+                      email: { type: [string, 'null'] }
+                      schools:
+                        type: array
+                        description: Schools the person is a member of.
+                        items:
+                          type: object
+                          properties:
+                            id: { type: string, format: uuid }
+                            name: { type: string }
+                      staff: { type: boolean, description: True when the account holds any Scour staff role. }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- Discovery
+  /api/v1/areas:
+    get:
+      tags: [School discovery]
+      summary: List areas
+      description: Rwanda provinces and districts used in area needs. Cached for 10 minutes.
+      operationId: listAreas
+      responses:
+        '200':
+          description: Areas.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [areas]
+                properties:
+                  areas:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { $ref: '#/components/schemas/AreaId' }
+                        name: { type: string, example: Gasabo }
+        '503': { $ref: '#/components/responses/CatalogueUnavailable' }
+
+  /api/v1/interpret:
+    post:
+      tags: [School discovery]
+      summary: Read needs from a sentence
+      description: |
+        Proposes canonical needs from free text using Scour's basic keyword reader (not AI). The visitor must
+        review the proposed needs before searching; `extractor.live` is false for the basic reader.
+      operationId: interpretNeeds
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, text, needsVersion]
+              properties:
+                requestId: { $ref: '#/components/schemas/RequestId' }
+                text:
+                  type: string
+                  minLength: 3
+                  example: Day secondary school in Gasabo under 300000 RWF per term
+                needsVersion: { type: integer, minimum: 1, maximum: 1000000 }
+      responses:
+        '200':
+          description: Proposed needs.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+                  needs: { $ref: '#/components/schemas/CanonicalNeeds' }
+                  budgetHint:
+                    type: [object, 'null']
+                    properties:
+                      amount: { type: string }
+                      currency: { type: string, enum: [RWF, USD] }
+                  extractor:
+                    type: object
+                    properties:
+                      id: { type: string }
+                      kind: { type: string, enum: [basic_reader, ai_provider] }
+                      live: { type: boolean }
+                      label: { type: string }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '415': { $ref: '#/components/responses/UnsupportedMedia' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/assistant:
+    post:
+      tags: [School discovery]
+      summary: Conversational assistant (not connected)
+      description: Reserved for a future live AI assistant. Currently always answers `503 assistant_not_connected`.
+      operationId: askAssistant
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text, needsVersion]
+              properties:
+                text: { type: string, minLength: 3, maxLength: 1200 }
+                needsVersion: { type: integer, minimum: 1 }
+                turns: { type: integer, minimum: 0, maximum: 8, default: 0 }
+      responses:
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503':
+          description: '`assistant_not_connected`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+
+  /api/v1/search:
+    post:
+      tags: [School discovery]
+      summary: Search schools
+      description: |
+        Deterministic, evidence-grouped search. Private needs travel in the body, never in the URL.
+        The `status` tells the client what to do next:
+
+        - `needs_clarification` — an essential need (`level`, `area`, `budget`, `mode`) is still missing.
+        - `needs_acknowledgement` — some needs cannot be checked; the visitor must accept a partial search by
+          setting `partialAcknowledgedForVersion` to the current `needsVersion`.
+        - `no_coverage` — no published options exist for that level and area.
+        - `results` — options grouped into `confirmed`, `needsConfirmation` and `excluded`.
+      operationId: search
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, needs]
+              properties:
+                requestId: { $ref: '#/components/schemas/RequestId' }
+                needs: { $ref: '#/components/schemas/CanonicalNeeds' }
+            example:
+              requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11
+              needs:
+                needsVersion: 1
+                level: secondary
+                area: { kind: area, areaId: kigali/gasabo }
+                budget: { kind: limit, amount: '300000', currency: RWF, period: per_term }
+                mode: day
+                institutionTypes: null
+                teachingLanguage: null
+                modePriority: essential
+                unsupportedNeeds: []
+                partialAcknowledgedForVersion: null
+      responses:
+        '200':
+          description: Search outcome.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SearchResponse' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '415': { $ref: '#/components/responses/UnsupportedMedia' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/CatalogueUnavailable' }
+
+  /api/v1/compare:
+    post:
+      tags: [School discovery]
+      summary: Compare up to three options
+      description: Uses the same facts and rules as search. Totals are only comparable when currency and recurrence match.
+      operationId: compare
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [requestId, offeringIds]
+              properties:
+                requestId: { $ref: '#/components/schemas/RequestId' }
+                offeringIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 3
+                  uniqueItems: true
+                  items: { type: string, format: uuid }
+                recurrence: { type: string, enum: [per_term, per_year] }
+      responses:
+        '200':
+          description: Comparison table.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+                  evaluatedOn: { type: string, format: date }
+                  columns:
+                    type: array
+                    description: One column per available offering, with facts and cost totals.
+                    items: { type: object, additionalProperties: true }
+                  unavailableIds:
+                    type: array
+                    description: Requested offerings that are not published.
+                    items: { type: string, format: uuid }
+                  issues:
+                    type: array
+                    items:
+                      type: string
+                      examples: [different_recurrence, different_currency, incomplete_totals]
+                  totalsComparable: { type: boolean }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503': { $ref: '#/components/responses/CatalogueUnavailable' }
+
+  /api/v1/offerings/{id}:
+    get:
+      tags: [School discovery]
+      summary: Get one published option
+      description: Published facts and evidence for one offering. Supports conditional requests with `If-None-Match`.
+      operationId: getOffering
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+        - name: If-None-Match
+          in: header
+          required: false
+          schema: { type: string }
+          description: The `ETag` from a previous response. Returns `304` when unchanged.
+      responses:
+        '200':
+          description: The offering.
+          headers:
+            ETag:
+              schema: { type: string }
+              description: Changes when the offering, the institution or the evaluation date changes.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  evaluatedOn: { type: string, format: date }
+                  offering:
+                    type: object
+                    additionalProperties: true
+                    description: Offering record with institution, campus, fees and evidence.
+        '304': { description: Not modified. }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503': { $ref: '#/components/responses/CatalogueUnavailable' }
+
+  /api/v1/corrections:
+    post:
+      tags: [School discovery]
+      summary: Report a wrong fact
+      description: Anyone can report a published fact that looks wrong. No account needed; reviewers handle it.
+      operationId: submitCorrection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [offeringId, fact, description, sourceNote]
+              properties:
+                offeringId: { type: string, format: uuid }
+                fact: { type: string, minLength: 2, maxLength: 100, example: Term fee }
+                description: { type: string, minLength: 10, maxLength: 2000 }
+                sourceNote: { type: [string, 'null'], maxLength: 1000 }
+      responses:
+        '201':
+          description: Correction received.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reference: { type: string, description: Reference to quote when following up. }
+                  status: { type: string, const: received }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '403': { $ref: '#/components/responses/OriginDenied' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/referral-options:
+    get:
+      tags: [School discovery]
+      summary: Intakes open to introductions
+      description: Public and non-personal. Which intakes of an offering accept Scour introductions, and whether a partner disclosure applies.
+      operationId: getReferralOptions
+      parameters:
+        - name: offering
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Open intakes.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  intakes:
+                    type: array
+                    items: { type: object, additionalProperties: true }
+        '422':
+          description: '`invalid_request` — the offering id is missing or not a UUID.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- Family
+  /api/v1/learners:
+    post:
+      tags: [Family referrals]
+      summary: Add or rename a learner
+      description: "Only the learner's first name and level are kept. Send `id: null` to add, or an existing id to rename."
+      operationId: saveLearner
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, givenName, level]
+              properties:
+                id: { type: [string, 'null'], format: uuid }
+                givenName: { type: string, minLength: 1, maxLength: 60, example: Aline }
+                level: { $ref: '#/components/schemas/EducationLevel' }
+      responses:
+        '201':
+          description: Learner saved.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+              example:
+                {
+                  result: { id: 0b6f7f61-3a8e-4f4f-9d1e-5a5c7d1f2e33 },
+                  requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11,
+                }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/referrals:
+    get:
+      tags: [Family referrals]
+      summary: List my introductions
+      operationId: listReferrals
+      security: [{ session: [] }]
+      responses:
+        '200':
+          description: The signed-in family's introductions.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  referrals:
+                    type: array
+                    items: { $ref: '#/components/schemas/ReferralSummary' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    post:
+      tags: [Family referrals]
+      summary: Introduce a learner to a school
+      description: |
+        Registers a consented introduction. The database assigns origin, timestamps and a visit pass code.
+        **The pass code is returned only once**; afterwards the family can only replace it (`rotate_pass`).
+
+        Rules beyond the schema: `contactPhone` must be set exactly when `sharePhone` is true, `message`
+        exactly when `shareMessage` is true, and `preferredContact: phone` needs a shared phone number.
+        Retrying with the same `idempotencyKey` replays the original result.
+      operationId: createReferral
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+                - idempotencyKey
+                - learnerId
+                - offeringId
+                - periodId
+                - contactName
+                - contactPhone
+                - preferredContact
+                - message
+                - sharePhone
+                - shareMessage
+                - adultConfirmed
+                - guardianConfirmed
+                - consentVersion
+              properties:
+                idempotencyKey: { type: string, format: uuid }
+                learnerId: { type: string, format: uuid }
+                offeringId: { type: string, format: uuid }
+                periodId: { type: string, format: uuid, description: The intake, from `/referral-options`. }
+                contactName: { type: string, minLength: 2, maxLength: 120 }
+                contactPhone: { $ref: '#/components/schemas/NullablePhone' }
+                preferredContact: { type: string, enum: [email, phone] }
+                message: { type: [string, 'null'], maxLength: 1000 }
+                sharePhone: { type: boolean }
+                shareMessage: { type: boolean }
+                adultConfirmed: { type: boolean, const: true }
+                guardianConfirmed: { type: boolean, const: true }
+                consentVersion: { type: string, const: referral-sharing-2026-10-13 }
+      responses:
+        '201':
+          description: Introduction registered. `result` includes the referral id and the one-time pass code.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/referrals/{id}:
+    get:
+      tags: [Family referrals]
+      summary: Get one introduction
+      description: Returns only the fields this viewer (the family, or the school's admissions members) may see.
+      operationId: getReferral
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: The introduction.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ReferralDetail' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [Family referrals, School workspace]
+      summary: Act on an introduction
+      description: |
+        One endpoint per record; the database checks the caller's own authority for each action.
+
+        **Family:** `cancel`, `correct`, `rotate_pass`, `family_statement`.
+        **School (admissions permission):** `acknowledge`, `progress`, `enrolment_report`.
+
+        Reviewer-only actions (`assisted_statement`, `review_attribution`, `review_enrolment`, `erase`) are
+        staff endpoints and not covered here.
+      operationId: actOnReferral
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: cancel (family)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, reason]
+                  properties:
+                    action: { const: cancel }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    reason: { $ref: '#/components/schemas/Reason' }
+                - title: correct (family)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, contactPhone, preferredContact, message, reason]
+                  properties:
+                    action: { const: correct }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    contactPhone: { $ref: '#/components/schemas/NullablePhone' }
+                    preferredContact: { type: string, enum: [email, phone] }
+                    message: { type: [string, 'null'], maxLength: 1000 }
+                    reason: { $ref: '#/components/schemas/Reason' }
+                - title: rotate_pass (family)
+                  type: object
+                  additionalProperties: false
+                  required: [action]
+                  properties:
+                    action: { const: rotate_pass }
+                - title: family_statement (family)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, statement, note]
+                  properties:
+                    action: { const: family_statement }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    statement:
+                      { type: string, enum: [confirmed, did_not_enrol, incorrect_details, need_help] }
+                    note: { type: [string, 'null'], maxLength: 1000 }
+                - title: acknowledge (school)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, decision, reason]
+                  properties:
+                    action: { const: acknowledge }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    decision:
+                      type: string
+                      enum: [accept, dispute_preexisting]
+                      description: '`dispute_preexisting` means the learner was already known to the school.'
+                    reason: { oneOf: [{ $ref: '#/components/schemas/Reason' }, { type: 'null' }] }
+                - title: progress (school)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, progress, note]
+                  properties:
+                    action: { const: progress }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    progress: { type: string, enum: [visit_arranged, visited, applied, offered, declined] }
+                    note: { type: [string, 'null'], maxLength: 1000 }
+                - title: enrolment_report (school)
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, outcome, enrolledOn, evidenceSummary, evidenceReference]
+                  properties:
+                    action: { const: enrolment_report }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    outcome: { type: string, enum: [enrolled, not_enrolled] }
+                    enrolledOn:
+                      type: [string, 'null']
+                      format: date
+                      description: Required when `outcome` is `enrolled`.
+                    evidenceSummary: { type: string, minLength: 10, maxLength: 1000 }
+                    evidenceReference: { type: [string, 'null'], minLength: 2, maxLength: 200 }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: |
+            Action applied. `result` is `{version}` with the new record version, except `rotate_pass`
+            which returns `{passCode}`.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+              examples:
+                versioned:
+                  { value: { result: { version: 3 }, requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11 } }
+                passCode:
+                  {
+                    value:
+                      { result: { passCode: K7Q2-9MXA }, requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11 },
+                  }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- Jobs
+  /api/v1/jobs:
+    get:
+      tags: [Jobs]
+      summary: Search vacancies
+      description: Public vacancy search, at most 100 results. Drafts, moderation queues and cancelled vacancies never appear.
+      operationId: listJobs
+      parameters:
+        - { name: subject, in: query, schema: { type: string, maxLength: 60 }, example: Mathematics }
+        - { name: level, in: query, schema: { $ref: '#/components/schemas/EducationLevel' } }
+        - { name: area, in: query, schema: { $ref: '#/components/schemas/AreaId' } }
+        - { name: contract, in: query, schema: { $ref: '#/components/schemas/Contract' } }
+        - name: school
+          in: query
+          description: Institution slug.
+          schema: { type: string, pattern: '^[a-z0-9-]{1,120}$' }
+        - name: includeClosed
+          in: query
+          schema: { type: string, enum: ['true', 'false'], default: 'false' }
+      responses:
+        '200':
+          description: Matching vacancies.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  jobs:
+                    type: array
+                    items: { $ref: '#/components/schemas/PublicVacancy' }
+        '422':
+          description: '`invalid_request` — a filter is not valid.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/jobs/{id}:
+    get:
+      tags: [Jobs]
+      summary: Get one vacancy
+      operationId: getJob
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: The vacancy.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PublicVacancy' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/jobs/{id}/applications:
+    post:
+      tags: [Teacher]
+      summary: Apply for a vacancy
+      description: |
+        Submits an application. In one transaction the database checks the deadline, sharing consent, CV
+        ownership and safety-scan state, and that the teacher has not already applied. A retry with the same
+        `idempotencyKey` replays the original result. `answers` must match the vacancy's `questions` in order.
+      operationId: applyForJob
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [cvDocumentId, answers, consentVersion, idempotencyKey]
+              properties:
+                cvDocumentId:
+                  type: string
+                  format: uuid
+                  description: A CV uploaded with `POST /api/v1/private-documents` that passed its safety check.
+                answers:
+                  type: array
+                  maxItems: 5
+                  items: { type: string, minLength: 1, maxLength: 2000 }
+                consentVersion: { type: string, const: application-sharing-2026-10-13 }
+                idempotencyKey: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Application submitted.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- Teacher
+  /api/v1/teacher/profile:
+    put:
+      tags: [Teacher]
+      summary: Create or update my teacher profile
+      description: 'Send `expectedVersion: null` to create the profile, or the current version to update it.'
+      operationId: saveTeacherProfile
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [expectedVersion, profile]
+              properties:
+                expectedVersion: { type: [integer, 'null'], minimum: 1 }
+                profile:
+                  type: object
+                  additionalProperties: false
+                  required:
+                    [
+                      displayName,
+                      headline,
+                      subjects,
+                      levels,
+                      experienceYears,
+                      preferredAreas,
+                      contactPhone,
+                      about,
+                    ]
+                  properties:
+                    displayName: { type: string, minLength: 2, maxLength: 120 }
+                    headline: { type: [string, 'null'], maxLength: 200 }
+                    subjects:
+                      type: array
+                      minItems: 1
+                      maxItems: 10
+                      items: { type: string, minLength: 2, maxLength: 60 }
+                    levels:
+                      type: array
+                      minItems: 1
+                      maxItems: 5
+                      items: { $ref: '#/components/schemas/EducationLevel' }
+                    experienceYears: { type: [integer, 'null'], minimum: 0, maximum: 60 }
+                    preferredAreas:
+                      type: array
+                      maxItems: 10
+                      items: { type: string, maxLength: 60 }
+                    contactPhone: { $ref: '#/components/schemas/NullablePhone' }
+                    about: { type: [string, 'null'], maxLength: 2000 }
+      responses:
+        '200':
+          description: Profile saved; `result.version` is the new version.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/teacher/qualifications:
+    post:
+      tags: [Teacher]
+      summary: Add or remove a qualification
+      description: Qualifications are self-reported. No "verified" label can be set through the API.
+      operationId: changeQualification
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: add
+                  type: object
+                  additionalProperties: false
+                  required: [action, title, institution, year]
+                  properties:
+                    action: { const: add }
+                    title:
+                      { type: string, minLength: 2, maxLength: 200, example: BSc Education (Mathematics) }
+                    institution: { type: string, minLength: 2, maxLength: 200, example: University of Rwanda }
+                    year: { type: [integer, 'null'], minimum: 1950, maximum: 2100 }
+                - title: remove
+                  type: object
+                  additionalProperties: false
+                  required: [action, id]
+                  properties:
+                    action: { const: remove }
+                    id: { type: string, format: uuid }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: '`add` returns `{id}`; `remove` returns `{removed: true}`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/private-documents:
+    post:
+      tags: [Teacher]
+      summary: Upload a CV
+      description: |
+        Uploads a private CV (PDF or .docx, at most 2 MB). The file type is checked from its bytes, the file
+        is stored in the owner's private folder and then scanned. Schools can open it only after a clean
+        scan. File names and contents are never logged.
+      operationId: uploadDocument
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: { type: string, format: binary }
+      responses:
+        '201':
+          description: Stored.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: object
+                    properties:
+                      id: { type: string, format: uuid }
+                      name: { type: string, description: Sanitised file name. }
+                      scanStatus: { type: string, enum: [pending, clean, rejected] }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '400':
+          description: '`invalid_upload` — the multipart body could not be read.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/OriginDenied' }
+        '413':
+          description: '`file_too_large` — empty or larger than 2 MB.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '415':
+          description: '`unsupported_file` — not a PDF or .docx.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '422':
+          description: '`invalid_upload` — no `file` field.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '429': { $ref: '#/components/responses/RateLimited' }
+        '503':
+          description: '`upload_failed` — storage failed; nothing was kept. Retry.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+
+  /api/v1/private-documents/{id}:
+    get:
+      tags: [Teacher, School workspace]
+      summary: Open a private document
+      description: |
+        Runs the audited access check (the owner, or a current hiring member viewing a clean CV attached to
+        `application`) and returns a download link valid for 60 seconds.
+      operationId: openDocument
+      security: [{ session: [] }]
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+        - name: application
+          in: query
+          required: false
+          description: Application the CV belongs to. Needed when a school member opens an applicant's CV.
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Signed download link.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  url: { type: string, format: uri }
+                  expiresInSeconds: { type: integer, const: 60 }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403':
+          description: Not permitted, or the document is still waiting for its safety check.
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '503':
+          description: '`document_links_unavailable`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    delete:
+      tags: [Teacher]
+      summary: Remove a CV
+      description: Removes the CV from the owner's list. A CV attached to a submitted application is kept for that application.
+      operationId: deleteDocument
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      responses:
+        '200':
+          description: Removed.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: object
+                    properties:
+                      retainedForApplications:
+                        type: boolean
+                        description: True when the file is kept because applications still reference it.
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/teacher/applications/{id}:
+    post:
+      tags: [Teacher]
+      summary: Act on my application
+      description: Withdraw an application, or confirm or dispute a hire the school reported.
+      operationId: actOnMyApplication
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: withdraw
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, reason]
+                  properties:
+                    action: { const: withdraw }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    reason: { type: [string, 'null'], maxLength: 1000 }
+                - title: confirm_hire
+                  type: object
+                  additionalProperties: false
+                  required: [action, statement, note]
+                  properties:
+                    action: { const: confirm_hire }
+                    statement: { type: string, enum: [confirmed_employment, disputed] }
+                    note: { type: [string, 'null'], maxLength: 1000 }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: '`withdraw` returns `{version}`; `confirm_hire` returns `{recorded: true}`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  # ---------------------------------------------------------------- School workspace
+  /api/v1/workspace:
+    get:
+      tags: [School workspace]
+      summary: My school workspace
+      description: The signed-in person's school claims, proposals, memberships and the reviewed evidence they can cite.
+      operationId: getWorkspace
+      security: [{ session: [] }]
+      responses:
+        '200':
+          description: Workspace data (each list capped at 100; evidence at 500).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  userId: { type: string, format: uuid }
+                  claims: { type: array, items: { $ref: '#/components/schemas/Claim' } }
+                  proposals: { type: array, items: { $ref: '#/components/schemas/Proposal' } }
+                  memberships:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        user_id: { type: string, format: uuid }
+                        institution_id: { type: string, format: uuid }
+                        campus_id: { type: [string, 'null'], format: uuid }
+                        revoked_at: { type: [string, 'null'], format: date-time }
+                  evidence:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        institution_id: { type: string, format: uuid }
+                        id: { type: string, format: uuid }
+                        summary: { type: string }
+                        title: { type: string }
+                        rights: { type: string, enum: [permitted, synthetic] }
+                        reviewed_on: { type: string, format: date }
+                        review_due_on: { type: [string, 'null'], format: date }
+                  truncated: { type: boolean }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+
+  /api/v1/claims:
+    post:
+      tags: [School workspace]
+      summary: Claim a school
+      description: Asks to become a member of a school. An independent reviewer decides; the claim starts as `pending`.
+      operationId: submitClaim
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [institutionId, campusId, role, authorityNote]
+              properties:
+                institutionId: { type: string, format: uuid }
+                campusId: { type: [string, 'null'], format: uuid }
+                role: { type: string, minLength: 5, maxLength: 500, example: Head of admissions }
+                authorityNote:
+                  type: string
+                  minLength: 10
+                  maxLength: 2000
+                  description: How a reviewer can confirm you act for this school.
+      responses:
+        '201':
+          description: Claim submitted.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+                  status: { type: string, const: pending }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/ScopeDenied' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/proposals:
+    post:
+      tags: [School workspace]
+      summary: Save or submit a fact proposal
+      description: |
+        Proposes changes to a published offering's facts, backed by reviewed evidence. `id: null` creates a
+        draft; `submit: true` sends it for independent review. Needs the `profile` permission.
+      operationId: saveProposal
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [id, institutionId, offeringId, baseVersion, changes, evidenceId, reason, submit]
+              properties:
+                id: { type: [string, 'null'], format: uuid }
+                institutionId: { type: string, format: uuid }
+                offeringId: { type: string, format: uuid }
+                baseVersion:
+                  { type: integer, minimum: 1, description: The offering version the change is based on. }
+                changes: { $ref: '#/components/schemas/ProposalChanges' }
+                evidenceId: { type: string, format: uuid, description: Reviewed evidence from `/workspace`. }
+                reason: { $ref: '#/components/schemas/Reason' }
+                submit: { type: boolean }
+      responses:
+        '200':
+          description: Saved.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+                  status: { type: string, enum: [draft, submitted] }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/ScopeDenied' }
+        '409': { $ref: '#/components/responses/VersionConflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/imports:
+    get:
+      tags: [School workspace]
+      summary: List my import batches
+      description: The 50 most recent import batches visible to the caller, with their rows.
+      operationId: listImports
+      security: [{ session: [] }]
+      responses:
+        '200':
+          description: Batches and rows.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  batches: { type: array, items: { type: object, additionalProperties: true } }
+                  rows: { type: array, items: { type: object, additionalProperties: true } }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    post:
+      tags: [School workspace]
+      summary: Stage or submit an import
+      description: |
+        Bulk-stages catalogue rows for review. `stage_csv` takes CSV text (see `/import-template.csv`),
+        `stage` takes up to 50 pre-parsed rows, and `submit` sends a staged batch for review.
+      operationId: changeImport
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: stage_csv
+                  type: object
+                  additionalProperties: false
+                  required: [action, institutionId, sourceNote, csv]
+                  properties:
+                    action: { const: stage_csv }
+                    institutionId: { type: string, format: uuid }
+                    sourceNote: { type: string, minLength: 10, maxLength: 2000 }
+                    csv: { type: string, minLength: 1, maxLength: 12000 }
+                - title: stage
+                  type: object
+                  additionalProperties: false
+                  required: [action, institutionId, sourceNote, rows]
+                  properties:
+                    action: { const: stage }
+                    institutionId: { type: string, format: uuid }
+                    sourceNote: { type: string, minLength: 10, maxLength: 2000 }
+                    rows: { type: array, minItems: 1, maxItems: 50, items: {} }
+                - title: submit
+                  type: object
+                  additionalProperties: false
+                  required: [action, batchId]
+                  properties:
+                    action: { const: submit }
+                    batchId: { type: string, format: uuid }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: Batch id.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, format: uuid }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/ScopeDenied' }
+        '422':
+          description: '`validation_failed`, `invalid_csv` or `invalid_change`.'
+          content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/school/{id}/jobs:
+    post:
+      tags: [School workspace]
+      summary: Create a vacancy
+      description: 'Creates a vacancy draft for the school; `submit: true` sends it to moderation. Needs the `hiring` permission.'
+      operationId: createVacancy
+      security: [{ session: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Institution id.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [campusId, fields, submit]
+              properties:
+                campusId: { type: [string, 'null'], format: uuid }
+                fields: { $ref: '#/components/schemas/VacancyFields' }
+                submit: { type: boolean }
+      responses:
+        '201':
+          description: Vacancy draft created.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/school/{id}/jobs/{jobId}:
+    post:
+      tags: [School workspace]
+      summary: Edit or close a vacancy
+      description: Edits create a new version that goes through moderation. Closing keeps every existing application.
+      operationId: changeVacancy
+      security: [{ session: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Institution id.
+          schema: { type: string, format: uuid }
+        - name: jobId
+          in: path
+          required: true
+          description: Vacancy id.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: save
+                  type: object
+                  additionalProperties: false
+                  required: [action, fields, submit]
+                  properties:
+                    action: { const: save }
+                    fields: { $ref: '#/components/schemas/VacancyFields' }
+                    submit: { type: boolean }
+                - title: close
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, outcome, reason]
+                  properties:
+                    action: { const: close }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    outcome: { type: string, enum: [closed, filled, cancelled] }
+                    reason: { $ref: '#/components/schemas/Reason' }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: '`save` returns the saved version details; `close` returns `{version}`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/school/{id}/pass-lookup:
+    post:
+      tags: [School workspace]
+      summary: Check a visitor's pass
+      description: |
+        Admissions staff check the pass code a family shows on a visit. A code alone never reveals personal
+        details, and an unknown code looks the same as one belonging to another school (`referralId: null`).
+      operationId: lookupPass
+      security: [{ session: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Institution id.
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code]
+              properties:
+                code: { type: string, minLength: 6, maxLength: 20 }
+      responses:
+        '200':
+          description: The matching introduction for this school, if any.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  result:
+                    type: object
+                    properties:
+                      referralId: { type: [string, 'null'], format: uuid }
+                  requestId: { $ref: '#/components/schemas/RequestId' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/applications/{id}:
+    post:
+      tags: [School workspace]
+      summary: Hiring action on an application
+      description: |
+        Move an application through the hiring pipeline (with a version check) or add a private note.
+        Allowed transitions: `received → under_review | rejected`, `under_review → shortlisted | rejected`,
+        `shortlisted → interview | offer | rejected`, `interview → offer | rejected`, `offer → hired | rejected`.
+        Needs the `hiring` permission.
+      operationId: actOnApplication
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - title: transition
+                  type: object
+                  additionalProperties: false
+                  required: [action, expectedVersion, to, message]
+                  properties:
+                    action: { const: transition }
+                    expectedVersion: { $ref: '#/components/schemas/ExpectedVersion' }
+                    to: { type: string, enum: [under_review, shortlisted, interview, offer, hired, rejected] }
+                    message:
+                      type: [string, 'null']
+                      maxLength: 1000
+                      description: Optional message shown to the teacher.
+                - title: note
+                  type: object
+                  additionalProperties: false
+                  required: [action, note]
+                  properties:
+                    action: { const: note }
+                    note: { type: string, minLength: 1, maxLength: 2000 }
+              discriminator:
+                propertyName: action
+      responses:
+        '200':
+          description: '`transition` returns `{version}`; `note` returns `{id}`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+  /api/v1/invoices/{id}/disputes:
+    post:
+      tags: [School workspace]
+      summary: Dispute an invoice
+      description: A school's billing member disputes one of its commission invoices. Scour finance resolves it; history is kept.
+      operationId: disputeInvoice
+      security: [{ session: [] }]
+      parameters: [{ $ref: '#/components/parameters/IdPath' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { $ref: '#/components/schemas/Reason' }
+      responses:
+        '201':
+          description: Dispute recorded.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ActionResult' }
+              example:
+                {
+                  result: { disputeId: 2d9c8a10-6b0e-4f0a-8c55-1f7e4c2b9a01 },
+                  requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11,
+                }
+        '401': { $ref: '#/components/responses/SignInRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: sb-auth-token
+      description: |
+        Supabase session cookie set by signing in. The real cookie name includes the project ref
+        (`sb-<ref>-auth-token`, sometimes split into `.0`/`.1` chunks). Sign in through the app in this
+        browser; you do not need to paste a value.
+
+  parameters:
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    SignInRequired:
+      description: '`sign_in_required` — no valid session.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    Forbidden:
+      description: '`not_permitted` (record unavailable or no permission) or `origin_denied`.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    ScopeDenied:
+      description: '`scope_denied` (no authority for this school) or `origin_denied`.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    OriginDenied:
+      description: '`origin_denied` — the request did not come from the Scour app.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    NotFound:
+      description: '`not_found`.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    Conflict:
+      description: '`stale_or_closed` (the record changed — refresh) or `duplicate` (already recorded).'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    VersionConflict:
+      description: '`version_conflict` — the record changed or was already submitted.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    TooLarge:
+      description: '`body_too_large` — the body exceeds 16 KiB.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    UnsupportedMedia:
+      description: '`unsupported_media_type` — send `Content-Type: application/json`.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    ValidationFailed:
+      description: '`validation_failed` or `invalid_request`; see `fieldErrors`.'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+          example:
+            error:
+              code: validation_failed
+              message: Some details need correcting.
+              fieldErrors: [{ field: givenName, message: Enter a first name. }]
+              retryable: false
+              requestId: 6f1c1f7e-4d0a-4c66-9a43-3d7a0f0b6a11
+    RateLimited:
+      description: '`request_limit` — too many requests this minute. Retry after a minute.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    CatalogueUnavailable:
+      description: '`catalogue_unavailable` — retryable.'
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+    Unavailable:
+      description: A dependency is temporarily unavailable — retryable.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, fieldErrors, retryable, requestId]
+          properties:
+            code: { type: string, description: Stable machine-readable code., example: not_permitted }
+            message: { type: string, description: Plain-language message safe to show to the person. }
+            fieldErrors:
+              type: array
+              items:
+                type: object
+                properties:
+                  field: { type: string, description: Dot path of the field, or `body`. }
+                  message: { type: string }
+            retryable: { type: boolean }
+            requestId: { $ref: '#/components/schemas/RequestId' }
+
+    ActionResult:
+      type: object
+      description: Envelope returned by signed-in actions.
+      required: [result, requestId]
+      properties:
+        result:
+          description: Action-specific result (see the operation description), or `null`.
+          oneOf: [{ type: object, additionalProperties: true }, { type: 'null' }]
+        requestId: { $ref: '#/components/schemas/RequestId' }
+
+    SignedOut:
+      type: object
+      required: [signedIn]
+      properties:
+        signedIn: { type: boolean, const: false }
+
+    RequestId:
+      type: string
+      format: uuid
+      description: Correlates a request with server logs. Clients generate one where the body asks for it.
+
+    Environment:
+      type: string
+      enum: [synthetic, production]
+
+    Email: { type: string, format: email, maxLength: 254 }
+    Password: { type: string, minLength: 8, maxLength: 128, format: password }
+
+    Reason:
+      type: string
+      minLength: 10
+      maxLength: 2000
+      description: A reason of at least 10 characters, kept in the audit history.
+
+    ExpectedVersion:
+      type: integer
+      minimum: 1
+      description: The record version the caller last saw.
+
+    NullablePhone:
+      type: [string, 'null']
+      pattern: '^\+?[0-9 ]{7,20}$'
+      example: '+250 788 123 456'
+
+    EducationLevel:
+      type: string
+      enum: [nursery, primary, secondary, tvet, university]
+
+    Contract:
+      type: string
+      enum: [permanent, fixed_term, part_time, temporary]
+
+    AreaId:
+      type: string
+      pattern: '^[a-z0-9-]+(/[a-z0-9-]+)?$'
+      maxLength: 80
+      description: A province, or `province/district`.
+      example: kigali/gasabo
+
+    CanonicalNeeds:
+      type: object
+      additionalProperties: false
+      description: |
+        The single typed request that guided search, the request reader and any future AI must produce.
+        Essential needs (`level`, `area`, `budget`, `mode`) must be stated or explicitly set to "any".
+      required: [needsVersion, level, area, budget, mode, institutionTypes, teachingLanguage]
+      properties:
+        needsVersion:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          description: Increment on every edit.
+        level:
+          oneOf: [{ $ref: '#/components/schemas/EducationLevel' }, { type: 'null' }]
+        area:
+          oneOf:
+            - type: object
+              required: [kind, areaId]
+              properties:
+                kind: { const: area }
+                areaId: { $ref: '#/components/schemas/AreaId' }
+            - type: object
+              required: [kind]
+              properties:
+                kind: { const: anywhere }
+            - type: 'null'
+        budget:
+          oneOf:
+            - type: object
+              required: [kind, amount, currency, period]
+              properties:
+                kind: { const: limit }
+                amount:
+                  type: string
+                  pattern: '^\d{1,15}(\.\d{1,3})?$'
+                  description: Major units as a decimal string. RWF must be whole; USD allows 2 decimals.
+                  example: '300000'
+                currency: { type: string, enum: [RWF, USD] }
+                period: { type: string, enum: [per_term, per_year] }
+            - type: object
+              required: [kind]
+              properties:
+                kind: { const: any }
+            - type: 'null'
+        mode:
+          type: [string, 'null']
+          enum: [day, boarding, any, null]
+        institutionTypes:
+          type: [object, 'null']
+          properties:
+            values:
+              type: array
+              minItems: 1
+              maxItems: 4
+              items: { type: string, enum: [public, government_aided, private, international] }
+            priority: { type: string, enum: [essential, preference] }
+        teachingLanguage:
+          type: [object, 'null']
+          properties:
+            value: { type: string, enum: [en, rw, fr, sw] }
+            priority: { type: string, enum: [essential, preference] }
+        modePriority:
+          type: string
+          enum: [essential, preference]
+          default: essential
+        unsupportedNeeds:
+          type: array
+          maxItems: 8
+          default: []
+          description: Needs Scour cannot check yet. They stay visible and are never treated as met.
+          items: { type: string, minLength: 1, maxLength: 200 }
+        partialAcknowledgedForVersion:
+          type: [integer, 'null']
+          minimum: 1
+          default: null
+          description: Consent to search only the supported needs; valid only when equal to `needsVersion`.
+
+    SearchResult:
+      type: object
+      properties:
+        offeringId: { type: string, format: uuid }
+        offeringVersion: { type: integer }
+        institutionId: { type: string, format: uuid }
+        institutionVersion: { type: integer }
+        slug: { type: string }
+        institutionName: { type: string }
+        institutionType: { type: string }
+        campusName: { type: string }
+        areaLabel: { type: string }
+        level: { $ref: '#/components/schemas/EducationLevel' }
+        programmeName: { type: string }
+        mode: { type: string }
+        group: { type: string, enum: [confirmed, needs_confirmation, excluded] }
+        constraints:
+          type: array
+          description: How each need was evaluated against published evidence.
+          items: { type: object, additionalProperties: true }
+        cost:
+          type: object
+          additionalProperties: true
+          description: Cost totals and the evidence behind them.
+        periodId: { type: [string, 'null'], format: uuid }
+        environment: { $ref: '#/components/schemas/Environment' }
+
+    SearchResponse:
+      type: object
+      required: [status, searchId, requestId, environment, needsVersion, needs, rulesVersion, evaluatedOn]
+      properties:
+        status:
+          type: string
+          enum: [needs_clarification, needs_acknowledgement, no_coverage, results]
+        searchId: { type: string, format: uuid }
+        requestId: { $ref: '#/components/schemas/RequestId' }
+        environment: { $ref: '#/components/schemas/Environment' }
+        needsVersion: { type: integer }
+        needs: { $ref: '#/components/schemas/CanonicalNeeds' }
+        rulesVersion: { type: string }
+        orderingRuleVersion: { type: string }
+        evaluatedOn: { type: string, format: date }
+        missing:
+          type: array
+          description: '`needs_clarification` only.'
+          items: { type: string, enum: [level, area, budget, mode] }
+        unassessedNeeds:
+          type: array
+          description: '`needs_acknowledgement` and `results`.'
+          items: { type: string }
+        partial: { type: boolean, description: '`results` only.' }
+        evaluatedNeeds:
+          type: array
+          items:
+            type: object
+            properties:
+              need: { type: string }
+              priority: { type: string, enum: [essential, preference] }
+        groups:
+          type: object
+          description: '`results` only.'
+          properties:
+            confirmed: { type: array, items: { $ref: '#/components/schemas/SearchResult' } }
+            needsConfirmation: { type: array, items: { $ref: '#/components/schemas/SearchResult' } }
+            excluded:
+              type: object
+              properties:
+                total: { type: integer }
+                reasons: { type: array, items: { type: object, additionalProperties: true } }
+        counts:
+          type: object
+          properties:
+            confirmed: { type: integer }
+            needsConfirmation: { type: integer }
+            excluded: { type: integer }
+            candidates: { type: integer }
+        truncated: { type: boolean, description: True when the database bound cut off candidates. }
+
+    ReferralSummary:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        version: { type: integer }
+        createdAt: { type: string, format: date-time }
+        institution:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            slug: { type: string }
+        campus: { type: string }
+        offering:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            programme: { type: string }
+            level: { type: string }
+        intake:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            label: { type: string }
+            startsOn: { type: string, format: date }
+        learner:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            givenName: { type: [string, 'null'] }
+            level: { type: string }
+        commissionable: { type: boolean }
+        attributionStatus:
+          type: string
+          enum:
+            - awaiting_acknowledgment
+            - accepted
+            - disputed_preexisting
+            - acknowledgment_overdue
+            - not_attributed
+            - attribution_expired
+            - cancelled
+        deliveryStatus: { type: string, enum: [delivered_to_dashboard, pending_no_recipient] }
+        progress: { type: string, enum: [introduced, visit_arranged, visited, applied, offered, declined] }
+        enrolmentStatus:
+          type: string
+          enum:
+            - not_reported
+            - school_reported_enrolled
+            - school_reported_not_enrolled
+            - awaiting_review
+            - confirmed_eligible
+            - not_eligible
+            - disputed
+        acknowledgmentDueAt: { type: [string, 'null'], format: date-time }
+        attributionExpiresOn: { type: [string, 'null'], format: date }
+        erased: { type: boolean }
+
+    ReferralDetail:
+      allOf:
+        - $ref: '#/components/schemas/ReferralSummary'
+        - type: object
+          properties:
+            viewer: { type: string, enum: [family, school, staff] }
+            contact:
+              type: [object, 'null']
+              properties:
+                name: { type: string }
+                email: { type: string }
+                phone: { type: [string, 'null'] }
+                preferred: { type: string }
+                message: { type: [string, 'null'] }
+            sharedFields: { type: array, items: { type: string } }
+            consentedAt: { type: string, format: date-time }
+            consentTextVersion: { type: string }
+            agreement:
+              type: [object, 'null']
+              properties:
+                id: { type: string, format: uuid }
+                version: { type: integer }
+                reference: { type: string }
+                feeBasis: { type: string }
+                attributionWindowDays: { type: integer }
+            events:
+              type: array
+              items:
+                type: object
+                properties:
+                  event: { type: string }
+                  actorKind: { type: string }
+                  at: { type: string, format: date-time }
+                  reason: { type: [string, 'null'] }
+                  statement: { type: [string, 'null'] }
+                  outcome: { type: [string, 'null'] }
+                  afterDeadline: { type: [boolean, 'null'] }
+            enrolmentReports:
+              type: array
+              items:
+                type: object
+                properties:
+                  outcome: { type: string }
+                  enrolledOn: { type: [string, 'null'], format: date }
+                  evidenceSummary: { type: [string, 'null'] }
+                  evidenceReference: { type: [string, 'null'] }
+                  at: { type: string, format: date-time }
+            familyStatements:
+              type: array
+              items:
+                type: object
+                properties:
+                  statement: { type: string }
+                  method: { type: string }
+                  at: { type: string, format: date-time }
+                  note: { type: [string, 'null'] }
+            reviews:
+              type: array
+              items:
+                type: object
+                properties:
+                  kind: { type: string }
+                  decision: { type: string }
+                  reason: { type: string }
+                  at: { type: string, format: date-time }
+
+    PublicVacancy:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        version: { type: integer }
+        title: { type: string }
+        subject: { type: string }
+        level: { $ref: '#/components/schemas/EducationLevel' }
+        contract: { $ref: '#/components/schemas/Contract' }
+        requirements: { type: string }
+        description: { type: [string, 'null'] }
+        questions: { type: array, items: { type: string } }
+        deadline: { type: string, format: date-time }
+        salary:
+          type: [object, 'null']
+          description: '`null` means pay is not disclosed. Amounts are whole RWF as strings.'
+          properties:
+            minMinor: { type: string }
+            maxMinor: { type: [string, 'null'] }
+            currency: { type: string }
+            period: { type: string, enum: [month, year] }
+        status: { type: string, enum: [draft, published, closed, filled, cancelled] }
+        open: { type: boolean, description: True while applications are accepted. }
+        institution:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            slug: { type: string }
+            type: { type: string }
+        campus:
+          type: [object, 'null']
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            areaId: { type: [string, 'null'] }
+            areaName: { type: [string, 'null'] }
+        synthetic: { type: boolean }
+
+    VacancyFields:
+      type: object
+      additionalProperties: false
+      description: |
+        Pay is either fully undisclosed (all salary fields `null`) or has `salaryMinMinor`, `salaryCurrency`
+        and `salaryPeriod`. `salaryMaxMinor` needs a lower amount and must not be below it.
+      required:
+        - title
+        - subject
+        - level
+        - contract
+        - requirements
+        - description
+        - questions
+        - deadline
+        - salaryMinMinor
+        - salaryMaxMinor
+        - salaryCurrency
+        - salaryPeriod
+        - noApplicantFee
+      properties:
+        title: { type: string, minLength: 3, maxLength: 160, example: Secondary Mathematics Teacher }
+        subject: { type: string, minLength: 2, maxLength: 80 }
+        level: { $ref: '#/components/schemas/EducationLevel' }
+        contract: { $ref: '#/components/schemas/Contract' }
+        requirements: { type: string, minLength: 10, maxLength: 4000 }
+        description: { type: [string, 'null'], maxLength: 4000 }
+        questions:
+          type: array
+          maxItems: 5
+          items: { type: string, minLength: 5, maxLength: 300 }
+        deadline: { type: string, format: date-time, description: ISO date-time with offset. }
+        salaryMinMinor: { type: [string, 'null'], pattern: '^[0-9]{1,12}$' }
+        salaryMaxMinor: { type: [string, 'null'], pattern: '^[0-9]{1,12}$' }
+        salaryCurrency: { type: [string, 'null'], enum: [RWF, null] }
+        salaryPeriod: { type: [string, 'null'], enum: [month, year, null] }
+        noApplicantFee:
+          type: boolean
+          const: true
+          description: Confirms applicants are never charged.
+
+    ProposalChanges:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        programmeName: { type: string, minLength: 2, maxLength: 200 }
+        mode: { type: string, enum: [day, boarding, day_and_boarding] }
+        teachingLanguages:
+          type: array
+          minItems: 1
+          maxItems: 4
+          uniqueItems: true
+          items: { type: string, enum: [en, rw, fr, sw] }
+        fees:
+          type: array
+          minItems: 1
+          maxItems: 20
+          description: Each fee item at most once. `supported` needs an amount; `unknown`/`not_applicable` must not have one.
+          items:
+            type: object
+            additionalProperties: false
+            required: [feeItemId, amountMinor, status]
+            properties:
+              feeItemId: { type: string, format: uuid }
+              amountMinor: { type: [string, 'null'], pattern: '^\d{1,18}$' }
+              status: { type: string, enum: [supported, unknown, disputed, conflicting, not_applicable] }
+
+    Claim:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        applicant_id: { type: string, format: uuid }
+        institution_id: { type: string, format: uuid }
+        campus_id: { type: [string, 'null'], format: uuid }
+        role_description: { type: string }
+        authority_note: { type: string }
+        status: { type: string, enum: [pending, approved, rejected] }
+        decision_reason: { type: [string, 'null'] }
+        created_at: { type: string, format: date-time }
+
+    Proposal:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        author_id: { type: string, format: uuid }
+        institution_id: { type: string, format: uuid }
+        offering_id: { type: string, format: uuid }
+        base_version: { type: integer }
+        changes: { $ref: '#/components/schemas/ProposalChanges' }
+        evidence_id: { type: string, format: uuid }
+        reason: { type: string }
+        status: { type: string, enum: [draft, submitted, returned, approved, rejected] }
+        decision_reason: { type: [string, 'null'] }
+        publication_id: { type: [string, 'null'], format: uuid }
+        updated_at: { type: string, format: date-time }
