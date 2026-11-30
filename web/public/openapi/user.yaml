@@ -313,6 +313,40 @@ paths:
                         name: { type: string, example: Gasabo }
         '503': { $ref: '#/components/responses/CatalogueUnavailable' }
 
+  /api/v1/coverage:
+    get:
+      tags: [School discovery]
+      operationId: getCatalogueCoverage
+      summary: Read the scope of the published catalogue
+      description: Counts published records by level and province. These figures are not a national school census.
+      responses:
+        '200':
+          description: Coverage for this catalogue environment.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [environment, rows, note]
+                properties:
+                  environment: { type: string, enum: [synthetic, production] }
+                  note: { type: string }
+                  rows:
+                    type: array
+                    items:
+                      type: object
+                      required: [level, province_id, province_name, offering_count, institution_count, environment]
+                      properties:
+                        level: { type: string }
+                        province_id: { type: [string, 'null'] }
+                        province_name: { type: [string, 'null'] }
+                        offering_count: { type: integer, minimum: 0 }
+                        institution_count: { type: integer, minimum: 0 }
+                        environment: { type: string, enum: [synthetic, production] }
+        '503':
+          $ref: '#/components/responses/CatalogueUnavailable'
+        '500':
+          $ref: '#/components/responses/InternalError'
+
   /api/v1/interpret:
     post:
       tags: [School discovery]
@@ -1638,6 +1672,9 @@ components:
       schema: { type: string, format: uuid }
 
   responses:
+    InternalError:
+      description: Unexpected application error.
+      content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
     SignInRequired:
       description: '`sign_in_required` — no valid session.'
       content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } }
