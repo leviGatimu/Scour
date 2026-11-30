@@ -29,6 +29,7 @@ Open [http://127.0.0.1:3102](http://127.0.0.1:3102). The root opens [Swagger](ht
 | `web/src/domain/` and `web/src/server/` | Matching rules, validation, data access and authorization |
 | `web/supabase/` | Database migrations and synthetic seed records |
 | `web/public/openapi/` | User and staff OpenAPI sources |
+| `Docs/03-Design/Backend-Architecture/` | ERD, backend architecture, risks and monitoring (SPEPL401 slides 7 and 8) |
 | `npm test` and `npm run test:db` | Unit and database checks |
 | `npm run test:api` | HTTP checks against a running local synthetic API |
 | `npm run test:docs` | Browser check for Swagger, with Playwright Chromium installed in `web` |
