@@ -28,23 +28,5 @@ export async function proxy(request: NextRequest) {
   response.headers.set('Cache-Control', 'private, no-store');
   return response;
 }
-// Every page or API that reads a session refreshes it here, so expired access tokens renew before use.
-export const config = {
-  matcher: [
-    '/workspace/:path*',
-    '/review/:path*',
-    '/imports/:path*',
-    '/security',
-    '/sign-in',
-    '/sign-up',
-    '/reset-password',
-    '/account/:path*',
-    '/referrals/:path*',
-    '/schools/:slug/introduce',
-    '/jobs/:id/apply',
-    '/teacher/:path*',
-    '/school/:path*',
-    '/admin/:path*',
-    '/api/v1/:path*',
-  ],
-};
+// Refresh the Supabase session before API handlers read it.
+export const config = { matcher: '/api/v1/:path*' };

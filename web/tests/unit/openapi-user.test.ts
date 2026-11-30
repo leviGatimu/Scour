@@ -60,6 +60,37 @@ const routes = routeFiles(apiDir).map((f) => ({ path: routePath(f), methods: exp
 const userRoutes = routes.filter((r) => !STAFF_ONLY.some((re) => re.test(r.path)));
 const documented = documentedOperations();
 
+const adminSpec = JSON.parse(readFileSync(path.join(root, 'public/openapi/admin.json'), 'utf8')) as {
+  paths: Record<string, Record<string, { requestBody?: unknown; responses: Record<string, unknown> }>>;
+};
+
+describe('staff OpenAPI spec', () => {
+  it('matches every staff route and its exported methods', () => {
+    const actual = Object.fromEntries(
+      Object.entries(adminSpec.paths).map(([p, ops]) => [p, Object.keys(ops).sort()]),
+    );
+    const expected = Object.fromEntries(
+      routes
+        .filter((r) => STAFF_ONLY.some((re) => re.test(r.path)))
+        .map((r) => [r.path, [...r.methods].sort()]),
+    );
+    expect(actual).toEqual(expected);
+  });
+
+  it('provides success and error contracts and documents write inputs', () => {
+    for (const [p, operations] of Object.entries(adminSpec.paths)) {
+      for (const [method, operation] of Object.entries(operations)) {
+        expect(
+          Object.keys(operation.responses).some((status) => status.startsWith('2')),
+          p,
+        ).toBe(true);
+        expect(operation.responses['401'], p).toBeDefined();
+        if (method === 'post') expect(operation.requestBody, p).toBeDefined();
+      }
+    }
+  });
+});
+
 describe('user-side OpenAPI spec', () => {
   it('declares OpenAPI 3.1', () => {
     expect(spec).toMatch(/^openapi: 3\.1\.\d+/);

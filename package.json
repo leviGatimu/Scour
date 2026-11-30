@@ -1,0 +1,15 @@
+{
+  "name": "scour",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix web ci",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "start": "npm --prefix web start",
+    "test": "npm --prefix web test",
+    "test:db": "npm --prefix web run test:db",
+    "db:start": "npm --prefix web run db:start",
+    "test:api": "python web/scripts/smoke-openapi.py",
+    "test:docs": "node web/scripts/smoke-swagger.mjs"
+  }
+}

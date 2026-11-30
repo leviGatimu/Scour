@@ -1,49 +1,47 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
+const AUTH_MESSAGES: Record<string, string> = {
+  confirmed: 'Email link verified. Your session is ready.',
+  recovery: 'Recovery link verified. Open Account → POST /api/v1/auth and use the update_password action.',
+  expired: 'This email link expired. Request a new link under Account.',
+  invalid:
+    'This email link could not be verified. Open the original link in the browser that requested it, or request a new link.',
+};
 
-const SWAGGER_UI = 'https://unpkg.com/swagger-ui-dist@5.17.14';
+export function GET(request: Request) {
+  const status = new URL(request.url).searchParams.get('auth') ?? '';
+  const message = Object.hasOwn(AUTH_MESSAGES, status) ? AUTH_MESSAGES[status] : undefined;
 
-/** Each team area owns one spec file in public/openapi. A spec appears in the selector once its file exists. */
-const SPECS = [
-  { file: 'user.yaml', name: 'User side (guests, families, teachers, schools)' },
-  { file: 'admin.yaml', name: 'Admin side (Scour staff)' },
-];
-
-function page(urls: { url: string; name: string }[]) {
-  return `<!doctype html>
+  return new Response(
+    `<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Scour API docs</title>
-    <link rel="stylesheet" href="${SWAGGER_UI}/swagger-ui.css" />
-    <style>body { margin: 0; background: #fff; }</style>
-  </head>
-  <body>
-    <div id="swagger-ui"></div>
-    <script src="${SWAGGER_UI}/swagger-ui-bundle.js" crossorigin></script>
-    <script src="${SWAGGER_UI}/swagger-ui-standalone-preset.js" crossorigin></script>
-    <script>
-      window.ui = SwaggerUIBundle({
-        urls: ${JSON.stringify(urls)},
-        dom_id: '#swagger-ui',
-        deepLinking: true,
-        presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
-        layout: 'StandaloneLayout',
-      });
-    </script>
-  </body>
-</html>`;
-}
-
-/** GET /api-docs — Swagger UI for the specs in public/openapi. Same origin, so "Try it out" uses the browser's session. */
-export function GET() {
-  const dir = path.join(process.cwd(), 'public', 'openapi');
-  const urls = SPECS.filter((s) => existsSync(path.join(dir, s.file))).map((s) => ({
-    url: `/openapi/${s.file}`,
-    name: s.name,
-  }));
-  return new Response(page(urls), {
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
-  });
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scour API documentation</title>
+  <link rel="stylesheet" href="/api-docs/assets/swagger-ui.css" />
+  <style>
+    body { margin: 0; background: #f9fbfa; }
+    .auth-message { margin: 1rem auto; max-width: 70rem; padding: .75rem 1rem; background: #e1f1e9; color: #102f31; font: 1rem system-ui; }
+  </style>
+</head>
+<body>
+  ${message ? `<p class="auth-message" role="status">${message}</p>` : ''}
+  <main id="swagger-ui"></main>
+  <script src="/api-docs/assets/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: '/api-docs/openapi',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      displayRequestDuration: true,
+      docExpansion: 'list',
+      defaultModelsExpandDepth: -1,
+      filter: true,
+      validatorUrl: null,
+      layout: 'BaseLayout',
+    });
+  </script>
+</body>
+</html>`,
+    { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } },
+  );
 }

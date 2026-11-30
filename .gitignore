@@ -2,7 +2,7 @@ node_modules/
 .next/
 out/
 build/
-coverage/
+/coverage/
 playwright-report/
 test-results/
 *.tsbuildinfo

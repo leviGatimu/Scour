@@ -1,29 +1,21 @@
 # API documentation
 
 Swagger UI is served at `/api-docs` (locally http://127.0.0.1:3102/api-docs). It reads the OpenAPI 3.1 files in
-`public/openapi/` and lists each one in the spec selector at the top of the page.
+`public/openapi/` and combines them into a single searchable operation list.
 
-| File         | Covers                                                                                                          | Owner           |
-| ------------ | --------------------------------------------------------------------------------------------------------------- | --------------- |
-| `user.yaml`  | Guests, families, teachers and school members                                                                   | User-side docs  |
-| `admin.yaml` | Scour staff: `admin/*`, `review/*`, `agreements`, `commission`, `memberships/*`, reviewer-only referral actions | Admin-side docs |
+| File | Covers |
+| --- | --- |
+| `user.yaml` | Guests, families, teachers and school members |
+| `admin.json` | Staff endpoints under `admin/*`, `review/*`, `agreements`, `commission` and `memberships/*` |
 
-`admin.yaml` appears in the selector as soon as the file exists; no code change is needed.
+The Swagger JavaScript and CSS are served by Scour, so the browser does not need a CDN.
+Use the same browser session for sign-in and any staff MFA checks.
+Run `npm run docs:generate` to regenerate the staff spec after editing the generator or imported Zod schemas. Update `user.yaml` when its handler contracts change.
+Run `npm test` to check that both specs match the implemented HTTP methods and routes.
 
-## Conventions for both files
-
-- Write OpenAPI `3.1.0`. Each path appears in exactly one file.
-- Request schemas mirror the zod schema the handler uses (`src/domain/*.ts` or the route file): same field names,
-  required fields, limits and `additionalProperties: false` (the schemas are `.strict()`).
-- Every operation lists its success response and every error the handler can return. Errors always use the shared
-  shape `{ error: { code, message, fieldErrors, retryable, requestId } }`.
-- Signed-in operations declare `security: [{ session: [] }]`.
-- Endpoints with an `action` field document each action as a `oneOf` entry with `discriminator: { propertyName: action }`.
-- Reuse shared definitions from `user.yaml` instead of copying them, for example
-  `$ref: './user.yaml#/components/schemas/ErrorResponse'` or `$ref: './user.yaml#/components/responses/RateLimited'`.
-- Run `npx prettier --write public/openapi` and `npm test` before committing.
-  `tests/unit/openapi-user.test.ts` checks that every user-side handler is documented and that no staff route is in
-  `user.yaml`.
+Run `npm run dev` from the project root and open http://127.0.0.1:3102. The root redirects to Swagger.
+To run the entire operation inventory against local synthetic Scour, run `python scripts/smoke-openapi.py` from `web`.
+The smoke check uses guest success, expected validation, and unauthenticated responses. Run signed-in workflows with suitable fixtures to test successful writes.
 
 ## Live testing walkthrough
 
